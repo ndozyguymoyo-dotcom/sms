@@ -1,0 +1,527 @@
+[
+  {
+    "group": "Lenmed",
+    "name": "Ahmed Kathrada Private Hospital",
+    "area": "Lenasia, Johannesburg",
+    "url": "https://www.lenmed.co.za/doctors-lenmed-private-medical-centers/",
+    "notes": "Central \"Find a Doctor\" page \u2013 filter by hospital. Lenmed does not host per-hospital doctor listings."
+  },
+  {
+    "group": "Lenmed",
+    "name": "Daxina Private Hospital",
+    "area": "Lenasia, Johannesburg",
+    "url": "https://www.lenmed.co.za/doctors-lenmed-private-medical-centers/",
+    "notes": "Same central directory \u2013 filter by hospital name."
+  },
+  {
+    "group": "Lenmed",
+    "name": "Randfontein Private Hospital",
+    "area": "Randfontein",
+    "url": "https://www.lenmed.co.za/doctors-lenmed-private-medical-centers/",
+    "notes": "Same central directory \u2013 filter by hospital name."
+  },
+  {
+    "group": "Lenmed",
+    "name": "Zamokuhle Private Hospital",
+    "area": "Tembisa",
+    "url": "https://www.lenmed.co.za/doctors-lenmed-private-medical-centers/",
+    "notes": "Same central directory \u2013 filter by hospital name."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Akasia Hospital",
+    "area": "Akasia, Pretoria",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-akasia-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Alberton Hospital",
+    "area": "Alberton",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-alberton-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Bougainville Hospital",
+    "area": "Pretoria North",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-bougainville-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Clinton Hospital",
+    "area": "Alberton",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-clinton-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Femina Hospital",
+    "area": "Pretoria",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-femina-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Garden City Hospital",
+    "area": "Mayfair West, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-garden-city-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Jakaranda Hospital",
+    "area": "Muckleneuk, Pretoria",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-jakaranda-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Krugersdorp Hospital",
+    "area": "Krugersdorp",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-krugersdorp-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Lakeview Hospital",
+    "area": "Benoni",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-lakeview-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Linksfield Hospital",
+    "area": "Linksfield, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-linksfield-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Linkwood Hospital",
+    "area": "Linksfield, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-linkwood-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Linmed Hospital",
+    "area": "Benoni",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-linmed-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Milpark Hospital",
+    "area": "Parktown, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-milpark-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Montana Hospital",
+    "area": "Montana, Pretoria",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-montana-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Moot Hospital",
+    "area": "Moot, Pretoria",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-moot-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Mulbarton Hospital",
+    "area": "Mulbarton, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-mulbarton-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare N17 Hospital",
+    "area": "Springs",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-n17-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Olivedale Hospital",
+    "area": "Olivedale, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-olivedale-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Park Lane Hospital",
+    "area": "Parktown, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-park-lane-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Pinehaven Hospital",
+    "area": "Krugersdorp",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-pinehaven-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Pretoria East Hospital",
+    "area": "Moreleta Park, Pretoria",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-pretoria-east-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Rand Hospital",
+    "area": "Berea, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-rand-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Rehabilitation Hospital",
+    "area": "Auckland Park, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-rehabilitation-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Rosebank Hospital",
+    "area": "Rosebank, Johannesburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-rosebank-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Sunninghill Hospital",
+    "area": "Sunninghill, Sandton",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-sunninghill-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Sunward Park Hospital",
+    "area": "Boksburg",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-sunward-park-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Unitas Hospital",
+    "area": "Centurion",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-unitas-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Netcare",
+    "name": "Netcare Waterfall City Hospital",
+    "area": "Midrand",
+    "url": "https://www.netcare.co.za/netcare-facilities/netcare-waterfall-city-hospital",
+    "notes": "Scroll to \"Healthcare providers\" section on the facility page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Bedford Gardens Hospital",
+    "area": "Bedfordview",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-bedford-gardens-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Brackenview",
+    "area": "Alberton",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-brackenview/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Brenthurst Hospital",
+    "area": "Parktown, Johannesburg",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-brenthurst-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Brooklyn Day Hospital",
+    "area": "Brooklyn, Pretoria",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-brooklyn-day-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Carstenhof Hospital",
+    "area": "Midrand",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-carstenhof-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Carstenview",
+    "area": "Midrand",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-carstenview/",
+    "notes": "Sub-acute / mental health facility \u2013 doctors on hospital page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Dalview Hospital",
+    "area": "Brakpan",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/benoni/life-dalview-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Eugene Marais Hospital",
+    "area": "Les Marais, Pretoria",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-eugene-marais-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Faerie Glen Hospital",
+    "area": "Faerie Glen, Pretoria",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-faerie-glen-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Flora Hospital",
+    "area": "Roodepoort",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/roodepoort/life-flora-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Fourways Hospital",
+    "area": "Fourways, Johannesburg",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-fourways-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Glynnview",
+    "area": "Benoni",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/benoni/life-glynnview/",
+    "notes": "Sub-acute / mental health facility \u2013 doctors on hospital page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Groenkloof Hospital",
+    "area": "Groenkloof, Pretoria",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life New Kensington Clinic",
+    "area": "Kensington, Johannesburg",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-new-kensington-clinic/",
+    "notes": "Mental-health / sub-acute \u2013 doctors on hospital page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Poortview",
+    "area": "Roodepoort",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/roodepoort/life-poortview/",
+    "notes": "Sub-acute / rehab facility \u2013 doctors on hospital page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Pretoria North Surgical Centre",
+    "area": "Pretoria North",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-pretoria-north-surgical-centre/",
+    "notes": "Day-surgery centre \u2013 doctors on hospital page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Riverfield Lodge",
+    "area": "Randburg",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-riverfield-lodge/",
+    "notes": "Sub-acute / mental health \u2013 doctors on hospital page."
+  },
+  {
+    "group": "Life",
+    "name": "Life Robinson Private Hospital",
+    "area": "Randfontein",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-robinson-private-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Roseacres Hospital",
+    "area": "Primrose, Germiston",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-roseacres-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Springs Parkland Hospital",
+    "area": "Springs",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/springs/life-springs-parkland-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Suikerbosrand Hospital",
+    "area": "Heidelberg",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/heidelberg/life-suikerbosrand-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life The Glynnwood",
+    "area": "Benoni",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/benoni/life-the-glynnwood/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Wilgeheuwel Hospital",
+    "area": "Roodepoort",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/roodepoort/life-wilgeheuwel-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Life",
+    "name": "Life Wilgers Hospital",
+    "area": "Wilgers, Pretoria",
+    "url": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-wilgers-hospital/",
+    "notes": "Doctors listed directly on hospital page under \"Doctors\" heading."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Emfuleni",
+    "area": "Vanderbijlpark",
+    "url": "https://www.mediclinic.co.za/en/emfuleni/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Heart Hospital",
+    "area": "Arcadia, Pretoria",
+    "url": "https://www.mediclinic.co.za/en/heart-hospital/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Kloof",
+    "area": "Erasmuskloof, Pretoria",
+    "url": "https://www.mediclinic.co.za/en/kloof/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Legae",
+    "area": "Mabopane, Pretoria",
+    "url": "https://www.mediclinic.co.za/en/legae/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Medforum",
+    "area": "Sunnyside, Pretoria",
+    "url": "https://www.mediclinic.co.za/en/medforum/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Midstream",
+    "area": "Midstream, Centurion",
+    "url": "https://www.mediclinic.co.za/en/midstream/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Morningside",
+    "area": "Morningside, Sandton",
+    "url": "https://www.mediclinic.co.za/en/morningside/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Muelmed",
+    "area": "Arcadia, Pretoria",
+    "url": "https://www.mediclinic.co.za/en/muelmed/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Sandton",
+    "area": "Bryanston, Johannesburg",
+    "url": "https://www.mediclinic.co.za/en/sandton/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Mediclinic Vereeniging",
+    "area": "Vereeniging",
+    "url": "https://www.mediclinic.co.za/en/vereeniging/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Mediclinic",
+    "name": "Wits University Donald Gordon Medical Centre",
+    "area": "Parktown, Johannesburg",
+    "url": "https://www.mediclinic.co.za/en/wits-donald-gordon-medical-centre/find-a-doctor.html",
+    "notes": "Dedicated per-hospital \"Find a Doctor\" page."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Botshelong-Empilweni Private Hospital",
+    "area": "Vosloorus, Boksburg",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Clinix has no per-hospital doctor page. Use central directory \u2013 each listing shows the linked hospital."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Cullinan Wellness Hospital",
+    "area": "Cullinan, Pretoria East",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory \u2013 filter mentally by hospital in each entry."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Dr. GM Pitje Day Hospital",
+    "area": "Johannesburg CBD",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Dr. SK Matseke Memorial Hospital",
+    "area": "Diepkloof, Soweto",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Naledi-Nkanyezi Private Hospital",
+    "area": "Sebokeng, Vereeniging",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Selby Park Private Hospital",
+    "area": "Selby, Johannesburg",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Solomon Stix Morewa Memorial Hospital",
+    "area": "Selby, Johannesburg",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory."
+  },
+  {
+    "group": "Clinix",
+    "name": "Clinix Tshepo-Themba Private Hospital",
+    "area": "Dobsonville, Soweto",
+    "url": "https://clinix.co.za/our-doctors/",
+    "notes": "Central doctors directory."
+  }
+]

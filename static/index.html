@@ -1,0 +1,3339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourzero Digital — Command Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafbfc;--surface:#fff;--surface-2:#f4f5f7;--surface-3:#eceef1;
+  --border:#e4e7eb;--border-2:#d5d9de;
+  --text:#1a1d21;--text-2:#4a5058;--text-3:#7a828c;--text-muted:#a7adb5;
+  /* Fourzero brand */
+  --red:#e8192c;--red-soft:#fef0f2;--red-hover:#c0121f;
+  /* Functional ClickUp-ish palette */
+  --purple:#7c5cfa;--purple-soft:#f1edff;
+  --blue:#3b82f6;--blue-soft:#e8f1ff;
+  --teal:#06b6d4;--teal-soft:#e0f7fb;
+  --green:#10b981;--green-soft:#e6f7ef;
+  --yellow:#f59e0b;--yellow-soft:#fef5e2;
+  --orange:#f97316;--orange-soft:#fff0e6;
+  --pink:#ec4899;--pink-soft:#fde8f2;
+  --indigo:#6366f1;--indigo-soft:#eceffd;
+  --grey-soft:#f0f1f4;
+  /* Radii / shadow */
+  --r:10px;--r2:6px;
+  --sh:0 1px 3px rgba(20,20,30,.06),0 1px 2px rgba(20,20,30,.04);
+  --sh2:0 4px 16px rgba(20,20,30,.08);
+  --sh3:0 12px 32px rgba(20,20,30,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+#app{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+#sb{width:232px;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.sb-logo{padding:16px 18px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--red) 0%,#ff4458 100%);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;
+  box-shadow:0 2px 8px rgba(232,25,44,.25);font-family:'Plus Jakarta Sans',sans-serif}
+.sb-logo-text{display:flex;flex-direction:column}
+.sb-logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1}
+.sb-logo-sub{font-size:10px;font-weight:500;color:var(--text-3);letter-spacing:.04em;margin-top:3px}
+.sb-sec{padding:12px 10px 4px}
+.sb-sec-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding:0 10px 6px}
+.ni{display:flex;align-items:center;gap:10px;padding:7px 11px;border-radius:7px;cursor:pointer;
+  color:var(--text-2);font-size:13px;font-weight:500;transition:.13s;border:none;background:none;
+  width:100%;font-family:'Inter',sans-serif;text-align:left;margin-bottom:1px}
+.ni:hover{background:var(--surface-2);color:var(--text)}
+.ni.on{background:var(--red-soft);color:var(--red);font-weight:600}
+.ni-ico{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ni-ico svg{width:15px;height:15px}
+.nb{margin-left:auto;background:var(--text);color:#fff;font-size:10px;font-weight:700;
+  padding:1px 6px;border-radius:12px;min-width:18px;text-align:center}
+.ni.on .nb{background:var(--red);color:#fff}
+.sb-foot{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border);
+  font-size:10.5px;color:var(--text-3);line-height:1.7}
+.sb-foot strong{color:var(--text-2);display:block;margin-bottom:2px;font-weight:700;font-size:11px}
+
+/* ── MAIN / TOPBAR ── */
+#main{margin-left:232px;flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+#topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+  position:sticky;top:0;z-index:50}
+.tb-left{display:flex;align-items:center;gap:14px}
+.tb-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700}
+.tb-emoji{font-size:20px}
+.tb-right{display:flex;gap:8px;align-items:center}
+.srv-pill{font-size:11px;color:var(--text-3);background:var(--green-soft);padding:4px 10px;
+  border-radius:20px;display:flex;align-items:center;gap:6px;font-weight:500;color:var(--green)}
+.srv-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pg{flex:1;padding:22px 24px;display:none}
+.pg.on{display:block}
+
+/* ── BUTTONS ── */
+.btn{padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;
+  border:none;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:6px;
+  transition:.13s;white-space:nowrap;line-height:1.3}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 1px 3px rgba(232,25,44,.2)}
+.btn-red:hover{background:var(--red-hover);box-shadow:0 3px 10px rgba(232,25,44,.3)}
+.btn-purple{background:var(--purple);color:#fff;box-shadow:0 1px 3px rgba(124,92,250,.2)}
+.btn-purple:hover{background:#6544f0;box-shadow:0 3px 10px rgba(124,92,250,.3)}
+.btn-dark{background:var(--text);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-outline{background:var(--surface);color:var(--text-2);border:1px solid var(--border-2)}
+.btn-outline:hover{background:var(--surface-2);border-color:var(--text-3);color:var(--text)}
+.btn-ghost{background:transparent;color:var(--text-2);padding:6px 10px;font-size:12px}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+.btn-danger{background:#fff;color:var(--red);border:1px solid #fecaca}
+.btn-danger:hover{background:var(--red-soft)}
+.btn-sm{padding:4px 10px;font-size:11.5px;border-radius:6px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh)}
+.ch{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.ct{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ct-emoji{font-size:16px}
+.cb{padding:18px}
+
+/* ── KPI GRID ── */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:.15s}
+.kcard:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.kcard::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
+.kcard.c-red::before{background:var(--red)}
+.kcard.c-purple::before{background:var(--purple)}
+.kcard.c-blue::before{background:var(--blue)}
+.kcard.c-green::before{background:var(--green)}
+.kcard.c-orange::before{background:var(--orange)}
+.kcard.c-pink::before{background:var(--pink)}
+.kcard.c-teal::before{background:var(--teal)}
+.khdr{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.k-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.k-ico.c-red{background:var(--red-soft);color:var(--red)}
+.k-ico.c-purple{background:var(--purple-soft);color:var(--purple)}
+.k-ico.c-blue{background:var(--blue-soft);color:var(--blue)}
+.k-ico.c-green{background:var(--green-soft);color:var(--green)}
+.k-ico.c-orange{background:var(--orange-soft);color:var(--orange)}
+.k-ico.c-pink{background:var(--pink-soft);color:var(--pink)}
+.k-ico.c-teal{background:var(--teal-soft);color:var(--teal)}
+.klbl{font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:.02em}
+.kval{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;line-height:1;color:var(--text)}
+.ksub{font-size:11px;color:var(--text-3);margin-top:6px;display:flex;align-items:center;justify-content:space-between}
+.kpct{font-size:11px;font-weight:700}
+.kpct.good{color:var(--green)}.kpct.warn{color:var(--orange)}.kpct.bad{color:var(--text-3)}
+.prog{height:4px;background:var(--surface-3);border-radius:3px;margin-top:7px;overflow:hidden}
+.pbar{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.pbar.c-red{background:var(--red)}
+.pbar.c-purple{background:var(--purple)}
+.pbar.c-blue{background:var(--blue)}
+.pbar.c-green{background:var(--green)}
+.pbar.c-orange{background:var(--orange)}
+.pbar.c-pink{background:var(--pink)}
+.pbar.c-teal{background:var(--teal)}
+
+/* ── CLIENT CARDS + HUB ── */
+.client-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:var(--sh);cursor:pointer;transition:.15s;overflow:hidden}
+.client-card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.client-card-head{padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,var(--surface-2) 0%,var(--surface) 100%);border-bottom:3px solid var(--text-3)}
+.client-card-body{padding:14px 16px}
+.client-progress{height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden}
+.client-progress-bar{height:100%;transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:3px}
+
+/* Client hub modal */
+.chub-head{background:linear-gradient(135deg,var(--red) 0%,#ff4458 100%);color:#fff;
+  padding:18px 22px;margin:-20px -20px 18px;border-radius:var(--r) var(--r) 0 0;position:relative}
+.chub-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px}
+.chub-meta{font-size:12px;opacity:.95;display:flex;flex-wrap:wrap;gap:12px}
+.chub-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.chub-stat{background:var(--surface-2);border-radius:8px;padding:11px 13px;border:1px solid var(--border)}
+.chub-stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:5px;font-weight:600}
+.chub-stat-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800}
+.chub-stat-sub{font-size:10.5px;color:var(--text-3);margin-top:2px}
+
+/* Package selector cards */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.pkg-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r);
+  padding:14px;cursor:pointer;transition:.13s;position:relative}
+.pkg-card:hover{border-color:var(--text-3)}
+.pkg-card.selected{border-color:var(--red);background:var(--red-soft)}
+.pkg-card.selected::after{content:'✓';position:absolute;top:8px;right:10px;font-weight:800;color:var(--red);font-size:16px}
+.pkg-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;margin-bottom:4px}
+.pkg-fee{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:var(--red);margin-bottom:6px}
+.pkg-desc{font-size:10.5px;color:var(--text-3);line-height:1.5}
+.pkg-tasks{font-size:10.5px;color:var(--text-2);margin-top:6px;font-weight:600}
+
+/* Task list items */
+.task-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:11px 13px;margin-bottom:7px;display:flex;align-items:flex-start;gap:11px;transition:.13s}
+.task-item:hover{border-color:var(--border-2);box-shadow:var(--sh)}
+.task-item.done{opacity:.6;background:var(--surface-2)}
+.task-item.overdue{border-left:3px solid var(--red)}
+.task-check{width:20px;height:20px;border:2px solid var(--border-2);border-radius:5px;cursor:pointer;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.13s;margin-top:1px;background:var(--surface);font-size:13px;font-weight:800;color:transparent}
+.task-check:hover{border-color:var(--red)}
+.task-item.done .task-check{background:var(--green);border-color:var(--green);color:#fff}
+.task-body{flex:1;min-width:0}
+.task-title-line{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:3px}
+.task-title{font-size:13px;font-weight:600;color:var(--text);flex:1}
+.task-item.done .task-title{text-decoration:line-through;color:var(--text-3)}
+.task-desc{font-size:11.5px;color:var(--text-3);line-height:1.45;margin-bottom:5px;white-space:pre-wrap;word-break:break-word}
+.task-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--text-3);align-items:center}
+.task-cat{background:var(--purple-soft);color:var(--purple);padding:2px 8px;border-radius:10px;font-weight:600;font-size:10px}
+.task-prio{padding:2px 8px;border-radius:10px;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.02em}
+.task-prio-High{background:var(--red-soft);color:var(--red)}
+.task-prio-Medium{background:var(--yellow-soft);color:var(--yellow)}
+.task-prio-Low{background:var(--grey-soft);color:var(--text-3)}
+.task-due{padding:2px 8px;border-radius:10px;background:var(--surface-2);font-weight:600;font-size:10px}
+.task-due.overdue{background:var(--red-soft);color:var(--red)}
+.task-due.soon{background:var(--yellow-soft);color:var(--yellow)}
+.task-due.done{background:var(--green-soft);color:var(--green)}
+.task-actions{display:flex;gap:2px;opacity:0;transition:.13s}
+.task-item:hover .task-actions{opacity:1}
+.task-icon-btn{background:none;border:none;cursor:pointer;padding:5px 7px;border-radius:4px;color:var(--text-3);font-size:13px;transition:.13s}
+.task-icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.task-icon-btn.del:hover{background:var(--red-soft);color:var(--red)}
+
+.chub-section-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
+.chub-section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.month-tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--border);overflow-x:auto;padding-bottom:1px}
+.month-tab{padding:7px 12px;font-size:11.5px;font-weight:600;cursor:pointer;border:none;background:none;
+  color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:.13s;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px}
+.month-tab:hover{color:var(--text)}
+.month-tab.on{color:var(--red);border-bottom-color:var(--red)}
+.month-tab .tm-n{background:var(--surface-2);border-radius:10px;padding:1px 7px;font-size:10px}
+.month-tab.on .tm-n{background:var(--red-soft);color:var(--red)}
+
+/* Client hub tabs */
+.hub-tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.hub-tab{padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;background:none;
+  color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.13s;
+  font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px}
+.hub-tab:hover{color:var(--text)}
+.hub-tab.on{color:var(--red);border-bottom-color:var(--red)}
+.hub-tab-pane{display:none}.hub-tab-pane.on{display:block}
+
+@media(max-width:700px){.pkg-grid{grid-template-columns:1fr}.chub-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ── CALENDAR GRID ── */
+.cal-week-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;
+  color:var(--text-2);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.cal-week-title:first-child{margin-top:0}
+.cal-week-dot{width:10px;height:10px;border-radius:50%}
+.cal-week-1 .cal-week-dot,.cal-week-1 .cal-day-num{background:var(--red);color:#fff}
+.cal-week-2 .cal-week-dot,.cal-week-2 .cal-day-num{background:var(--blue);color:#fff}
+.cal-week-3 .cal-week-dot,.cal-week-3 .cal-day-num{background:var(--purple);color:#fff}
+.cal-week-4 .cal-week-dot,.cal-week-4 .cal-day-num{background:var(--green);color:#fff}
+.cal-row{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:4px}
+.cal-day{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:10px;cursor:pointer;transition:.13s;min-height:110px;display:flex;flex-direction:column;
+  position:relative;overflow:hidden}
+.cal-day:hover{border-color:var(--text-3);box-shadow:var(--sh);transform:translateY(-1px)}
+.cal-day.today{border-color:var(--red);border-width:2px;box-shadow:0 0 0 3px var(--red-soft)}
+.cal-day.past{opacity:.55;background:var(--surface-2)}
+.cal-day.done{background:var(--green-soft);border-color:#bbf7d0}
+.cal-day.done .cal-day-num{background:var(--green) !important;color:#fff}
+.cal-day-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-day-dow{font-size:10px;font-weight:700;color:var(--text-3);letter-spacing:.05em;text-transform:uppercase}
+.cal-day-num{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.cal-day-date{font-size:10px;color:var(--text-3);margin-bottom:5px;font-weight:500}
+.cal-day-focus{font-size:11.5px;font-weight:700;line-height:1.35;color:var(--text);margin-bottom:4px;flex:1}
+.cal-day-check{position:absolute;top:8px;right:8px;font-size:14px}
+.cal-day.done .cal-day-focus{text-decoration:line-through;color:var(--text-2)}
+.cal-today-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cal-today-item:last-child{border-bottom:none}
+.cal-today-big{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin-bottom:4px}
+.cal-today-detail{font-size:12.5px;color:var(--text-2);line-height:1.55}
+.cal-week-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.cal-week-item:last-child{border-bottom:none}
+.cal-week-item.is-today{background:var(--red-soft);margin:0 -18px;padding:9px 18px}
+.cal-week-day{font-size:11px;color:var(--text-3);min-width:60px}
+.cal-week-focus{font-weight:600;flex:1;padding:0 10px}
+@media(max-width:900px){.cal-row{grid-template-columns:repeat(2,1fr)}}
+.filter-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:12px 14px;margin-bottom:12px;box-shadow:var(--sh)}
+.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filter-chip{display:flex;align-items:center;gap:6px;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:7px;padding:5px 10px;transition:.13s}
+.filter-chip:hover{border-color:var(--border-2)}
+.filter-chip label{font-size:11px;font-weight:600;color:var(--text-3);margin:0;white-space:nowrap}
+.filter-chip select{border:none;background:transparent;padding:2px 4px 2px 0;font-size:12.5px;
+  font-weight:600;color:var(--text);cursor:pointer;min-width:auto;width:auto;outline:none}
+.filter-chip select:focus{box-shadow:none}
+.filter-chip:has(select[value=""]){background:var(--surface-2)}
+
+/* ── BULK TOOLBAR (sticky below topbar) ── */
+.bulk-bar{background:var(--text);color:#fff;border-radius:var(--r);padding:10px 14px;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;animation:slideD .25s ease;box-shadow:var(--sh2);
+  position:sticky;top:64px;z-index:40}
+@keyframes slideD{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bulk-count{font-size:13px;color:#fff}
+.bulk-count strong{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#fff}
+.bulk-bar select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:12px;padding:5px 8px}
+.bulk-bar select option{background:var(--text);color:#fff}
+.bulk-bar .btn-ghost{color:rgba(255,255,255,.8)}
+.bulk-bar .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.row-check{width:auto;margin:0;cursor:pointer;accent-color:var(--red)}
+tr.selected td{background:var(--red-soft) !important}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:var(--r) var(--r) var(--r) var(--r)}
+table{width:100%;border-collapse:collapse;background:var(--surface)}
+th{text-align:left;padding:11px 14px;font-size:11px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--text-3);background:var(--surface-2);
+  border-bottom:1px solid var(--border);cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--text)}
+td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text)}
+tr{transition:.1s}
+tr:hover td{background:var(--surface-2)}
+tr:last-child td{border-bottom:none}
+.tn{font-weight:600;color:var(--text)}.tsub{font-size:11px;color:var(--text-3);margin-top:1px}
+
+/* ── BADGES / PILLS (ClickUp-style coloured capsules) ── */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;
+  font-size:10.5px;font-weight:700;white-space:nowrap;letter-spacing:.02em;text-transform:uppercase}
+/* STAGES */
+.s-cold{background:var(--grey-soft);color:#6b7280}
+.s-emailed{background:var(--blue-soft);color:var(--blue)}
+.s-fu1{background:var(--yellow-soft);color:var(--yellow)}
+.s-fu2{background:var(--orange-soft);color:var(--orange)}
+.s-break{background:var(--purple-soft);color:var(--purple)}
+.s-resp{background:var(--teal-soft);color:var(--teal)}
+.s-meet{background:var(--indigo-soft);color:var(--indigo)}
+.s-prop{background:var(--pink-soft);color:var(--pink)}
+.s-won{background:var(--green-soft);color:var(--green)}
+.s-lost{background:var(--red-soft);color:var(--red)}
+/* AUDIT */
+.au-p{background:var(--grey-soft);color:var(--text-3)}
+.au-pr{background:var(--blue-soft);color:var(--blue)}
+.au-s{background:var(--green-soft);color:var(--green)}
+/* TIER */
+.ti-e{background:var(--green-soft);color:var(--green)}
+.ti-p{background:var(--yellow-soft);color:var(--yellow)}
+.ti-a{background:var(--red-soft);color:var(--red)}
+.ti-t{background:var(--grey-soft);color:var(--text-3)}
+/* SPECIALTY */
+.sp{font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.sp-d{background:var(--orange-soft);color:var(--orange)}
+.sp-g{background:var(--pink-soft);color:var(--pink)}
+.sp-o{background:var(--blue-soft);color:var(--blue)}
+.sp-dn{background:var(--green-soft);color:var(--green)}
+.sp-i{background:var(--purple-soft);color:var(--purple)}
+.sp-ph{background:var(--teal-soft);color:var(--teal)}
+.sp-ps{background:var(--indigo-soft);color:var(--indigo)}
+.sp-x{background:var(--grey-soft);color:var(--text-3)}
+
+/* ── KANBAN ── */
+.kboard{display:flex;gap:12px;min-width:max-content;padding:2px 24px 12px 24px}
+.kanban-scroll{overflow-x:auto;overflow-y:visible;padding-bottom:8px;
+  width:100%;max-width:100%;
+  scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--border-2) transparent}
+.kanban-scroll::-webkit-scrollbar{height:10px}
+.kanban-scroll::-webkit-scrollbar-track{background:var(--surface-2);border-radius:5px}
+.kanban-scroll::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:5px}
+.kanban-scroll::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+/* When the kanban page is active, remove page padding so scroll goes edge-to-edge */
+#pg-kanban.on{padding:22px 0 !important;overflow-x:hidden}
+.kcol{width:200px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);flex-shrink:0}
+.kcol-h{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);border-radius:var(--r) var(--r) 0 0}
+.kcol-lbl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.kcol-dot{width:8px;height:8px;border-radius:50%}
+.kcol-n{background:var(--surface);border-radius:12px;font-size:10.5px;font-weight:700;padding:1px 7px;color:var(--text-2);border:1px solid var(--border)}
+.kcards{padding:8px;min-height:60px;display:flex;flex-direction:column;gap:7px}
+.kcard-mini{background:var(--surface);border:1px solid var(--border);border-radius:7px;
+  padding:9px 11px;cursor:grab;transition:.13s;box-shadow:var(--sh);user-select:none}
+.kcard-mini:hover{border-color:var(--text-3);box-shadow:var(--sh2);transform:translateY(-1px)}
+.kcard-mini:active{cursor:grabbing}
+.kcard-mini.dragging{opacity:.5;transform:rotate(2deg);cursor:grabbing}
+.kcol.drag-over .kcards{background:var(--red-soft);border-radius:0 0 var(--r) var(--r)}
+.kcol.drag-over .kcol-h{background:var(--red-soft)}
+.kcard-name{font-size:12.5px;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.kcard-meta{font-size:10.5px;color:var(--text-3);display:flex;justify-content:space-between;align-items:center}
+.pdots{display:flex;gap:2px}
+.pd{width:5px;height:5px;border-radius:50%;background:var(--surface-3)}
+.pd.on{background:var(--red)}
+.kcol-empty{font-size:11px;color:var(--text-muted);text-align:center;padding:10px;font-style:italic}
+
+/* ── FORMS ── */
+.fg{display:grid;gap:14px}
+.fg2{grid-template-columns:1fr 1fr}
+.fg3{grid-template-columns:1fr 1fr 1fr}
+.fgrp{display:flex;flex-direction:column;gap:5px}
+label{font-size:11.5px;font-weight:600;color:var(--text-2)}
+input,select,textarea{padding:9px 12px;border:1px solid var(--border-2);border-radius:7px;
+  font-size:13px;font-family:'Inter',sans-serif;color:var(--text);background:var(--surface);
+  outline:none;width:100%;transition:.13s}
+input::placeholder,textarea::placeholder{color:var(--text-muted)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+textarea{resize:vertical;min-height:72px}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(20,25,35,.45);
+  z-index:1000;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--r);
+  width:100%;max-width:700px;max-height:92vh;overflow-y:auto;animation:min .22s ease;
+  box-shadow:var(--sh3)}
+@keyframes min{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.mh{padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--surface);z-index:2;border-radius:var(--r) var(--r) 0 0}
+.mt{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700}
+.mx{background:var(--surface-2);border:none;width:30px;height:30px;border-radius:50%;
+  cursor:pointer;color:var(--text-2);display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:.13s}
+.mx:hover{background:var(--surface-3);color:var(--text)}
+.mb{padding:20px}
+.mf{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;border-radius:0 0 var(--r) var(--r)}
+
+/* ── FILTER BAR ── */
+.fbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.swrap{position:relative;flex:1;min-width:180px;max-width:340px}
+.swrap input{padding-left:34px;background:var(--surface)}
+.sicon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:13px;pointer-events:none}
+select.sf{min-width:130px}
+
+/* ── ACTIVITY ── */
+.afeed{display:flex;flex-direction:column}
+.aitem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+.aitem:last-child{border-bottom:none}
+.aicon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:1px}
+.ai-email{background:var(--blue-soft);color:var(--blue)}
+.ai-whatsapp{background:var(--green-soft);color:var(--green)}
+.ai-call{background:var(--teal-soft);color:var(--teal)}
+.ai-meeting{background:var(--yellow-soft);color:var(--yellow)}
+.ai-note{background:var(--surface-2);color:var(--text-2)}
+.ai-stage{background:var(--purple-soft);color:var(--purple)}
+.atxt{font-size:12.5px;color:var(--text);line-height:1.45}
+.ats{font-size:10.5px;color:var(--text-3);margin-top:2px}
+
+/* ── TABS (ClickUp-style) ── */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:16px;padding:0 2px}
+.tab{padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;
+  color:var(--text-3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.13s;
+  font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--red);border-bottom-color:var(--red)}
+.tpane{display:none}.tpane.on{display:block}
+
+/* ── STARS ── */
+.stars{display:flex;gap:3px}
+.star{color:var(--surface-3);font-size:18px;cursor:pointer;line-height:1;transition:.1s}
+.star.on{color:var(--red)}
+
+/* ── KPI ROWS ── */
+.krow{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--border)}
+.krow:last-child{border-bottom:none}
+.krow-l{font-size:13px;font-weight:500}
+.krow-r{display:flex;align-items:center;gap:14px}
+.krow-v{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;min-width:44px;text-align:right}
+.krow-g{font-size:10.5px;color:var(--text-3)}
+.kpct-pill{font-size:10.5px;font-weight:700;min-width:38px;text-align:right;padding:2px 7px;border-radius:12px}
+
+/* ── FUNNEL ── */
+.frow{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.flbl{font-size:11px;font-weight:600;min-width:105px;text-align:right;color:var(--text-3)}
+.ftrack{flex:1;height:22px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.fbar{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:8px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.fcnt{font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.1)}
+
+/* ── PROMPTS / SCRIPTS ── */
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.pcard-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.pcard-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;margin-bottom:5px}
+.pcard-desc{font-size:12.5px;color:var(--text-2);line-height:1.55;margin-bottom:12px}
+.pcard-pre{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-2);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r2);
+  padding:12px;max-height:180px;overflow-y:auto;white-space:pre-wrap;line-height:1.65;margin-bottom:10px}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:11px;box-shadow:var(--sh)}
+.scard-h{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.scard-t{font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700}
+.scard-d{font-size:11.5px;color:var(--text-3);margin-top:2px}
+.scard pre{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-2);
+  background:var(--surface-2);padding:14px 16px;white-space:pre-wrap;line-height:1.75;
+  border-radius:0 0 var(--r) var(--r)}
+
+/* ── RISK ── */
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--sh)}
+.rnum{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--surface-3);min-width:28px}
+.rtitle{font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.rmit{font-size:12.5px;color:var(--text-2);line-height:1.6}
+
+/* ── CHECKLIST ── */
+.clitem{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--border)}
+.clitem:last-child{border-bottom:none}
+.clitem input[type=checkbox]{width:auto;accent-color:var(--red);margin-top:3px;cursor:pointer}
+.clf{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--text)}
+.cld{font-size:11.5px;color:var(--text-3);margin-top:3px;line-height:1.5}
+.clitem.done .clf{text-decoration:line-through;color:var(--text-muted)}
+.clitem.done .cld{color:var(--text-muted)}
+
+/* ── DETAIL ── */
+.dh{background:linear-gradient(135deg,var(--surface-2) 0%,var(--surface) 100%);border-radius:var(--r) var(--r) 0 0;padding:18px 20px;margin:-20px -20px 18px;border-bottom:1px solid var(--border)}
+.dname{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;margin-bottom:5px;color:var(--text)}
+.dmeta{font-size:12px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:12px}
+.dcontacts{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+.dlink{font-size:11.5px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);
+  padding:5px 11px;border-radius:6px;text-decoration:none;transition:.13s;display:flex;align-items:center;gap:5px}
+.dlink:hover{background:var(--surface-2);border-color:var(--text-3);color:var(--text)}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ibox{background:var(--surface-2);border-radius:7px;padding:10px 12px}
+.ibox-l{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:5px;font-weight:600}
+.quick-actions{display:flex;gap:8px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+
+/* ── AUDIT WIZARD ── */
+.aw-steps{display:flex;gap:4px;margin-bottom:18px;align-items:center}
+.aw-step{flex:1;padding:10px 12px;background:var(--surface-2);border-radius:7px;
+  display:flex;align-items:center;gap:8px;border:2px solid transparent;transition:.2s}
+.aw-step.active{background:var(--purple-soft);border-color:var(--purple)}
+.aw-step.done{background:var(--green-soft);border-color:var(--green)}
+.aw-step-num{width:24px;height:24px;border-radius:50%;background:var(--surface-3);color:var(--text-3);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex-shrink:0;
+  font-family:'Plus Jakarta Sans',sans-serif}
+.aw-step.active .aw-step-num{background:var(--purple);color:#fff}
+.aw-step.done .aw-step-num{background:var(--green);color:#fff}
+.aw-step-lbl{font-size:11.5px;font-weight:600;color:var(--text-2);line-height:1.3}
+.aw-step.active .aw-step-lbl{color:var(--purple)}
+.aw-step.done .aw-step-lbl{color:var(--green)}
+.aw-arrow{color:var(--text-muted);font-size:16px;flex-shrink:0}
+.aw-prompt-box{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:7px;padding:12px;
+  max-height:280px;overflow-y:auto;white-space:pre-wrap;line-height:1.55;color:var(--text-2);margin-bottom:12px}
+.aw-json-input{font-family:'JetBrains Mono',monospace;font-size:11px;min-height:180px;line-height:1.5}
+.aw-json-error{background:var(--red-soft);color:var(--red);padding:8px 12px;border-radius:6px;
+  font-size:12px;margin-top:8px;border:1px solid #fecaca;display:none}
+.aw-json-ok{background:var(--green-soft);color:var(--green);padding:8px 12px;border-radius:6px;
+  font-size:12px;margin-top:8px;border:1px solid #bbf7d0;display:none}
+.aw-preview{background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:14px;margin-top:12px}
+.aw-preview-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.aw-preview-row:last-child{border-bottom:none}
+.aw-preview-row strong{font-weight:600}
+
+@media(max-width:700px){.aw-steps{flex-wrap:wrap}}
+
+/* ── IMPORT MODAL ── */
+.drop-zone{border:2px dashed var(--border-2);border-radius:var(--r);padding:30px 20px;
+  text-align:center;cursor:pointer;transition:.15s;margin-bottom:14px;background:var(--surface-2)}
+.drop-zone:hover,.drop-zone.over{border-color:var(--red);background:var(--red-soft)}
+.drop-icon{font-size:32px;margin-bottom:9px}
+.drop-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.drop-sub{font-size:11.5px;color:var(--text-3);line-height:1.6}
+.imp-status{background:var(--surface-2);border-radius:7px;padding:12px 14px;font-size:12.5px;
+  border:1px solid var(--border);margin-top:12px;display:flex;align-items:flex-start;gap:10px}
+.imp-status.ok{background:var(--green-soft);border-color:#a7e9c8;color:var(--green)}
+.imp-status.err{background:var(--red-soft);border-color:#fecaca;color:var(--red)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:7px}
+.toast{background:var(--text);color:#fff;padding:10px 16px;border-radius:8px;
+  font-size:12.5px;font-weight:500;border-left:3px solid var(--red);max-width:300px;
+  animation:tin .25s ease;box-shadow:var(--sh3)}
+.toast.ok{border-left-color:var(--green)}.toast.err{border-left-color:var(--red)}.toast.info{border-left-color:var(--blue)}
+@keyframes tin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* ── MISC ── */
+.empty{text-align:center;padding:38px 20px;color:var(--text-3)}
+.empty-i{font-size:34px;margin-bottom:10px}
+.empty-t{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;color:var(--text-2);margin-bottom:4px}
+.empty-s{font-size:12px}
+.hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+.loading{display:flex;align-items:center;justify-content:center;padding:30px;color:var(--text-3);gap:8px;font-size:12.5px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--surface-3);border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.alert{border-radius:7px;padding:11px 14px;font-size:12px;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px}
+.alert-i{background:var(--blue-soft);color:var(--blue);border:1px solid #bfdbfe}
+.alert-w{background:var(--yellow-soft);color:#92400e;border:1px solid #fde68a}
+.alert-g{background:var(--green-soft);color:var(--green);border:1px solid #bbf7d0}
+.mb14{margin-bottom:14px}.mb20{margin-bottom:20px}
+a{color:inherit}
+
+/* Responsive */
+@media(max-width:900px){
+  #sb{transform:translateX(-100%)}
+  #main{margin-left:0}
+  .kgrid{grid-template-columns:repeat(2,1fr)}
+  .fg2,.fg3{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .igrid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- SIDEBAR -->
+<aside id="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-mark">F0</div>
+    <div class="sb-logo-text">
+      <div class="sb-logo-name">Fourzero Digital</div>
+      <div class="sb-logo-sub">Command Centre</div>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-lbl">Overview</div>
+    <button class="ni on" onclick="nav('dashboard')"><span class="ni-ico">📊</span>Dashboard</button>
+    <button class="ni" onclick="nav('playbook')"><span class="ni-ico">🗓️</span>28-Day Playbook</button>
+    <button class="ni" onclick="nav('calendar')"><span class="ni-ico">📅</span>Calendar</button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-lbl">Pipeline</div>
+    <button class="ni" onclick="nav('leads')"><span class="ni-ico">👥</span>Leads<span class="nb" id="nb-l">0</span></button>
+    <button class="ni" onclick="nav('kanban')"><span class="ni-ico">🎯</span>Pipeline Board</button>
+    <button class="ni" onclick="nav('activity')"><span class="ni-ico">📋</span>Activity Log</button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-lbl">Clients</div>
+    <button class="ni" onclick="nav('clients')"><span class="ni-ico">⭐</span>Signed Clients<span class="nb" id="nb-c">0</span></button>
+    <button class="ni" onclick="nav('kpis')"><span class="ni-ico">📈</span>KPI Tracker</button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-sec-lbl">Tools</div>
+    <button class="ni" onclick="nav('hospitals')"><span class="ni-ico">🏥</span>Target Hospitals</button>
+    <button class="ni" onclick="nav('agents')"><span class="ni-ico">🤖</span>AI Agent Prompts</button>
+    <button class="ni" onclick="nav('scripts')"><span class="ni-ico">📝</span>Scripts & Templates</button>
+    <button class="ni" onclick="nav('risk')"><span class="ni-ico">⚠️</span>Risk Register</button>
+  </div>
+  <div class="sb-foot">
+    <strong>Mfundo</strong>
+    mfundo@fourzerodigital.co.za<br>065 120 9129 · 073 620 5280
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+<div id="topbar">
+  <div class="tb-left">
+    <span class="tb-emoji" id="p-emoji">📊</span>
+    <div class="tb-title" id="ptitle">Dashboard</div>
+  </div>
+  <div class="tb-right">
+    <div class="srv-pill"><div class="srv-dot"></div>Live · localhost:5000</div>
+    <button class="btn btn-outline" onclick="doExport()">⬇ Export</button>
+    <button class="btn btn-outline" onclick="openImp()">⬆ Import</button>
+    <button class="btn btn-red" onclick="openAdd()">+ Add Lead</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="pg on" id="pg-dashboard">
+  <div class="kgrid">
+    <div class="kcard c-red clickable" onclick="nav('leads')"><div class="khdr"><div class="k-ico c-red">👥</div><div class="klbl">Total Leads</div></div>
+      <div class="kval" id="k-leads">0</div>
+      <div class="ksub"><span>Target: 300</span><span class="kpct" id="kp-leads">0%</span></div>
+      <div class="prog"><div class="pbar c-red" id="kb-l" style="width:0"></div></div></div>
+    <div class="kcard c-purple clickable" onclick="navFilter('leads','faudit','Produced,Sent')"><div class="khdr"><div class="k-ico c-purple">📑</div><div class="klbl">Audits Done</div></div>
+      <div class="kval" id="k-audits">0</div>
+      <div class="ksub"><span>Target: 300</span><span class="kpct" id="kp-audits">0%</span></div>
+      <div class="prog"><div class="pbar c-purple" id="kb-a" style="width:0"></div></div></div>
+    <div class="kcard c-blue clickable" onclick="navFilter('activity','afilter','email')"><div class="khdr"><div class="k-ico c-blue">✉️</div><div class="klbl">Emails Sent</div></div>
+      <div class="kval" id="k-emails">0</div>
+      <div class="ksub"><span>Target: 600</span><span class="kpct" id="kp-emails">0%</span></div>
+      <div class="prog"><div class="pbar c-blue" id="kb-e" style="width:0"></div></div></div>
+    <div class="kcard c-teal clickable" onclick="navFilter('leads','fstage','Meeting Booked,Proposal Sent,Closed-Won')"><div class="khdr"><div class="k-ico c-teal">🤝</div><div class="klbl">Meetings</div></div>
+      <div class="kval" id="k-meet">0</div>
+      <div class="ksub"><span>Target: 45</span><span class="kpct" id="kp-meet">0%</span></div>
+      <div class="prog"><div class="pbar c-teal" id="kb-m" style="width:0"></div></div></div>
+    <div class="kcard c-green clickable" onclick="nav('clients')"><div class="khdr"><div class="k-ico c-green">⭐</div><div class="klbl">Clients Signed</div></div>
+      <div class="kval" id="k-closed">0</div>
+      <div class="ksub"><span>Target: 30</span><span class="kpct" id="kp-closed">0%</span></div>
+      <div class="prog"><div class="pbar c-green" id="kb-cl" style="width:0"></div></div></div>
+    <div class="kcard c-pink clickable" onclick="nav('clients')"><div class="khdr"><div class="k-ico c-pink">💰</div><div class="klbl">MRR Projected</div></div>
+      <div class="kval" id="k-mrr">R0</div>
+      <div class="ksub"><span>Target: R150,000</span><span class="kpct" id="kp-mrr">0%</span></div>
+      <div class="prog"><div class="pbar c-pink" id="kb-mr" style="width:0"></div></div></div>
+    <div class="kcard c-orange clickable" onclick="nav('kpis')"><div class="khdr"><div class="k-ico c-orange">🎯</div><div class="klbl">Close Rate</div></div>
+      <div class="kval" id="k-cr">0%</div>
+      <div class="ksub"><span>Won vs Lost</span></div>
+      <div class="prog"><div class="pbar c-orange" id="kb-cr" style="width:0"></div></div></div>
+    <div class="kcard c-red clickable" onclick="navFilter('leads','stale','true')"><div class="khdr"><div class="k-ico c-red">⚠️</div><div class="klbl">Needs Follow-up</div></div>
+      <div class="kval" id="k-stale">0</div>
+      <div class="ksub"><span>Untouched 7+ days</span></div>
+      <div class="prog"><div class="pbar c-red" style="width:0"></div></div></div>
+  </div>
+
+  <div class="two mb20">
+    <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">🔽</span>Pipeline Funnel</div></div>
+      <div class="cb" id="d-funnel"><div class="loading"><span class="spin"></span>Loading…</div></div></div>
+    <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">🩺</span>By Specialty</div></div>
+      <div class="cb" id="d-spec"><div class="loading"><span class="spin"></span>Loading…</div></div></div>
+  </div>
+  <div class="two">
+    <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">🔥</span>Needs Attention</div>
+      <div style="font-size:11px;color:var(--text-3)">Untouched 7+ days</div></div>
+      <div id="d-stale" style="max-height:260px;overflow-y:auto"></div></div>
+    <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">⚡</span>Recent Activity</div></div>
+      <div class="cb" style="padding:0 18px;max-height:260px;overflow-y:auto" id="d-acts"></div></div>
+  </div>
+</div>
+
+<!-- PLAYBOOK -->
+<div class="pg" id="pg-playbook">
+  <div class="card">
+    <div class="ch"><div class="ct"><span class="ct-emoji">🗓️</span>28-Day Master Plan</div>
+      <div style="font-size:11px;color:var(--text-3)">Tick each day as complete — progress is saved automatically</div></div>
+    <div class="cb">
+      <div class="tabs">
+        <button class="tab on" onclick="stab(this,'pw1')">Week 1 · Foundation</button>
+        <button class="tab" onclick="stab(this,'pw2')">Week 2 · Audit & Outreach</button>
+        <button class="tab" onclick="stab(this,'pw3')">Week 3 · Calls & Close</button>
+        <button class="tab" onclick="stab(this,'pw4')">Week 4 · Sign & Onboard</button>
+      </div>
+      <div class="tpane on" id="tab-pw1"></div>
+      <div class="tpane" id="tab-pw2"></div>
+      <div class="tpane" id="tab-pw3"></div>
+      <div class="tpane" id="tab-pw4"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="pg" id="pg-calendar">
+  <div class="alert alert-i mb14">📅 <div><strong>28-Day Playbook Calendar</strong> — Set your Day-1 start date, see tasks per day, and sync with Google Calendar.</div></div>
+
+  <div class="card mb20">
+    <div class="ch">
+      <div class="ct"><span class="ct-emoji">⚙️</span>Calendar Setup</div>
+    </div>
+    <div class="cb">
+      <div class="fg fg3 mb14">
+        <div class="fgrp">
+          <label>Day 1 (start date)</label>
+          <input type="date" id="cal-start" onchange="saveStart()">
+        </div>
+        <div class="fgrp" style="grid-column:span 2">
+          <label>Subscribe in Google Calendar</label>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="cal-url" readonly style="font-family:'JetBrains Mono',monospace;font-size:11px">
+            <button class="btn btn-outline btn-sm" onclick="copyCalURL()">📋 Copy</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-red" onclick="downloadICS()">⬇ Download .ics file</button>
+        <button class="btn btn-outline" onclick="addToGCal()">📅 Add to Google Calendar</button>
+        <button class="btn btn-outline" onclick="showGCalInstructions()">❓ How do I sync?</button>
+      </div>
+      <div id="gcal-instructions" style="display:none;margin-top:14px;padding:14px;background:var(--blue-soft);border:1px solid #bfdbfe;border-radius:8px;font-size:12.5px;line-height:1.7;color:var(--text-2)">
+        <strong style="color:var(--blue)">Two ways to get these tasks into Google Calendar:</strong><br><br>
+        <strong>Option 1 — One-time import (.ics file)</strong><br>
+        1. Click <strong>Download .ics file</strong> above<br>
+        2. Go to <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" style="color:var(--blue);text-decoration:underline">Google Calendar → Settings → Import & Export</a><br>
+        3. Click <strong>Import</strong>, choose the .ics file, pick your calendar → Import<br>
+        4. All 28 days appear as all-day events (static — won't update if you change the start date)<br><br>
+        <strong>Option 2 — Live subscription (recommended)</strong><br>
+        This requires your server to be reachable from Google's servers — which means you'll need to expose localhost:5000 to the internet using something like <strong>ngrok</strong> (free). Otherwise, stick with Option 1.
+      </div>
+    </div>
+  </div>
+
+  <!-- Today/This week overview -->
+  <div class="two mb20">
+    <div class="card">
+      <div class="ch"><div class="ct"><span class="ct-emoji">⚡</span>Today</div>
+        <div style="font-size:11px;color:var(--text-3)" id="cal-today-date">—</div>
+      </div>
+      <div class="cb" id="cal-today">—</div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct"><span class="ct-emoji">🗓️</span>This Week</div></div>
+      <div class="cb" id="cal-week">—</div>
+    </div>
+  </div>
+
+  <!-- Full month grid -->
+  <div class="card">
+    <div class="ch"><div class="ct"><span class="ct-emoji">📆</span>Full 28-Day Calendar</div>
+      <div style="font-size:11px;color:var(--text-3)">Click any day to see the full task detail</div>
+    </div>
+    <div class="cb">
+      <div id="cal-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEADS -->
+<div class="pg" id="pg-leads">
+  <div class="filter-panel">
+    <div class="filter-row">
+      <div class="swrap"><span class="sicon">🔍</span><input id="srch" placeholder="Search name, suburb, hospital…" oninput="rLeads()"></div>
+      <div class="filter-chips">
+        <div class="filter-chip">
+          <label>Specialty</label>
+          <select id="fspec" onchange="rLeads()"><option value="">All</option><option>Gynaecologist</option><option>Dermatologist</option><option>Plastic Surgeon</option><option>Dentist</option><option>Orthodontist</option><option>Orthopaedic Surgeon</option><option>Physiotherapist</option><option>Fertility Specialist</option><option>Psychiatrist</option><option>Psychologist</option><option>ENT</option><option>Urologist</option><option>Cardiologist</option><option>Other</option></select>
+        </div>
+        <div class="filter-chip">
+          <label>Stage</label>
+          <select id="fstage" onchange="rLeads()"><option value="">All</option><option>Cold</option><option>Emailed</option><option>FU1</option><option>FU2</option><option>Break-up</option><option>Responded</option><option>Meeting Booked</option><option>Proposal Sent</option><option>Closed-Won</option><option>Closed-Lost</option></select>
+        </div>
+        <div class="filter-chip">
+          <label>Audit</label>
+          <select id="faudit" onchange="rLeads()"><option value="">All</option><option>Pending</option><option>Produced</option><option>Sent</option></select>
+        </div>
+        <div class="filter-chip">
+          <label>Tier</label>
+          <select id="ftier" onchange="rLeads()"><option value="">All</option><option>TBD</option><option>Essential</option><option>Professional</option><option>Authority</option></select>
+        </div>
+        <div class="filter-chip">
+          <label>Priority</label>
+          <select id="fprio" onchange="rLeads()"><option value="">All</option><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="clearF()" style="margin-left:auto">✕ Clear</button>
+      <span style="font-size:12px;color:var(--text-3);font-weight:500;white-space:nowrap" id="llbl"></span>
+    </div>
+  </div>
+
+  <!-- Bulk action toolbar (appears when rows are selected) -->
+  <div class="bulk-bar" id="bulk-bar" style="display:none">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="bulk-count"><strong id="bulk-n">0</strong> selected</span>
+      <button class="btn btn-ghost btn-sm" onclick="bulkClear()">Deselect</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-left:auto">
+      <select id="bulk-stage" style="width:150px" onchange="bulkStage(this.value)">
+        <option value="">Change stage to…</option>
+        <option>Cold</option><option>Emailed</option><option>FU1</option><option>FU2</option><option>Break-up</option>
+        <option>Responded</option><option>Meeting Booked</option><option>Proposal Sent</option>
+        <option>Closed-Won</option><option>Closed-Lost</option>
+      </select>
+      <button class="btn btn-purple btn-sm" onclick="openBatchEmails()">📧 Batch Draft Emails</button>
+      <button class="btn btn-danger btn-sm" onclick="bulkDelete()">🗑 Delete selected</button>
+    </div>
+  </div>
+
+  <div class="card"><div class="tw"><table>
+    <thead><tr>
+      <th style="width:36px;text-align:center"><input type="checkbox" id="chk-all" onchange="toggleAll(this.checked)" style="width:auto;margin:0;cursor:pointer;accent-color:var(--red)"></th>
+      <th onclick="srt('name')">Doctor ↕</th><th onclick="srt('specialty')">Specialty ↕</th>
+      <th>Hospital</th><th>Suburb</th><th onclick="srt('outreach_stage')">Stage ↕</th>
+      <th>Audit</th><th>Tier</th><th onclick="srt('priority_score')">Priority ↕</th>
+      <th>Last Touch</th><th>Actions</th>
+    </tr></thead>
+    <tbody id="ltbody"></tbody>
+  </table></div></div>
+</div>
+
+<!-- KANBAN -->
+<div class="pg" id="pg-kanban">
+  <div class="kanban-scroll"><div class="kboard" id="kboard"></div></div>
+</div>
+
+<!-- ACTIVITY -->
+<div class="pg" id="pg-activity">
+  <div class="card">
+    <div class="ch"><div class="ct"><span class="ct-emoji">📋</span>Global Activity Log</div>
+      <select id="afilter" style="width:150px" onchange="rActs()">
+        <option value="">All Types</option><option value="email">✉ Email</option>
+        <option value="whatsapp">💬 WhatsApp</option><option value="call">📞 Call</option>
+        <option value="meeting">🤝 Meeting</option><option value="stage">↔ Stage Change</option>
+        <option value="note">📌 Note</option>
+      </select></div>
+    <div class="cb" id="ag" style="max-height:620px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<div class="pg" id="pg-clients">
+  <div class="alert alert-g mb14">⭐ Clients are leads moved to <strong>Closed-Won</strong>. MRR is calculated from their tier in real time.</div>
+  <div id="cgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px"></div>
+</div>
+
+<!-- KPIs -->
+<div class="pg" id="pg-kpis">
+  <div class="two mb20">
+    <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">🎯</span>7 Numbers That Matter</div></div>
+      <div class="cb" id="kpi-tgts"></div></div>
+    <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">📝</span>Manual KPI Overrides</div>
+      <div style="font-size:11px;color:var(--text-3)">Fills in what's not auto-tracked</div></div>
+      <div class="cb"><div class="fg fg2">
+        <div class="fgrp"><label>Open Rate %</label><input type="number" id="ki-o" oninput="sKPI()"></div>
+        <div class="fgrp"><label>Reply Rate %</label><input type="number" id="ki-r" oninput="sKPI()"></div>
+      </div></div></div>
+  </div>
+  <div class="card"><div class="ch"><div class="ct"><span class="ct-emoji">🚀</span>6-Month Scale Roadmap</div></div>
+    <div class="cb"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+      <div style="background:var(--red-soft);border-radius:8px;padding:13px;border-top:3px solid var(--red)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:5px;font-weight:700">Month 1</div><div style="font-size:15px;font-weight:800;margin-bottom:3px;font-family:'Plus Jakarta Sans'">R150K MRR</div><div style="font-size:11px;color:var(--text-2)">30 clients signed</div></div>
+      <div style="background:var(--blue-soft);border-radius:8px;padding:13px;border-top:3px solid var(--blue)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:5px;font-weight:700">Month 2</div><div style="font-size:15px;font-weight:800;margin-bottom:3px;font-family:'Plus Jakarta Sans'">R200K MRR</div><div style="font-size:11px;color:var(--text-2)">Stabilise + VA</div></div>
+      <div style="background:var(--purple-soft);border-radius:8px;padding:13px;border-top:3px solid var(--purple)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin-bottom:5px;font-weight:700">Month 3</div><div style="font-size:15px;font-weight:800;margin-bottom:3px;font-family:'Plus Jakarta Sans'">R280K MRR</div><div style="font-size:11px;color:var(--text-2)">Expand specialty</div></div>
+      <div style="background:var(--teal-soft);border-radius:8px;padding:13px;border-top:3px solid var(--teal)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:5px;font-weight:700">Month 4</div><div style="font-size:15px;font-weight:800;margin-bottom:3px;font-family:'Plus Jakarta Sans'">R350K MRR</div><div style="font-size:11px;color:var(--text-2)">Productise</div></div>
+      <div style="background:var(--orange-soft);border-radius:8px;padding:13px;border-top:3px solid var(--orange)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);margin-bottom:5px;font-weight:700">Month 5</div><div style="font-size:15px;font-weight:800;margin-bottom:3px;font-family:'Plus Jakarta Sans'">R400K MRR</div><div style="font-size:11px;color:var(--text-2)">Upsell ads</div></div>
+      <div style="background:var(--green-soft);border-radius:8px;padding:13px;border-top:3px solid var(--green)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:5px;font-weight:700">Month 6</div><div style="font-size:15px;font-weight:800;margin-bottom:3px;font-family:'Plus Jakarta Sans'">R520K MRR</div><div style="font-size:11px;color:var(--text-2)">Open Cape Town</div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<div class="pg" id="pg-agents">
+  <div class="alert alert-i mb14">🤖 Copy any prompt → paste into <strong>claude.ai</strong>. Each is a digital employee for your agency.</div>
+  <div id="agents-list"></div>
+</div>
+
+<!-- SCRIPTS -->
+<div class="pg" id="pg-scripts">
+  <div class="tabs">
+    <button class="tab on" onclick="stab(this,'se')">✉ Email Sequences</button>
+    <button class="tab" onclick="stab(this,'sw')">💬 WhatsApp</button>
+    <button class="tab" onclick="stab(this,'sc')">📞 Call Scripts</button>
+    <button class="tab" onclick="stab(this,'sco')">🤝 Consultation</button>
+    <button class="tab" onclick="stab(this,'so')">🧱 Objections</button>
+  </div>
+  <div class="tpane on" id="tab-se"></div>
+  <div class="tpane" id="tab-sw"></div>
+  <div class="tpane" id="tab-sc"></div>
+  <div class="tpane" id="tab-sco"></div>
+  <div class="tpane" id="tab-so"></div>
+</div>
+
+<!-- TARGET HOSPITALS -->
+<div class="pg" id="pg-hospitals">
+  <div class="alert alert-i mb14">
+    🏥 <div>75 Gauteng private hospitals across 5 groups — your complete prospecting universe. Click any hospital to open its doctor directory.
+    These also auto-suggest in the Hospital field when adding/editing leads.</div>
+  </div>
+  <div id="hosp-stats" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"></div>
+  <div id="hosp-filter-row" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+    <input id="hosp-search" placeholder="Search name or area…" style="flex:1;min-width:220px" oninput="rHospitals()">
+    <select id="hosp-group" onchange="rHospitals()" style="min-width:160px">
+      <option value="">All groups</option>
+    </select>
+  </div>
+  <div id="hosp-list"></div>
+</div>
+
+<!-- RISK -->
+<div class="pg" id="pg-risk">
+  <div class="alert alert-w mb14">⚠️ Review every Sunday evening. Pre-thinking each risk means you respond in minutes, not hours.</div>
+  <div id="rlist"></div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODAL: ADD/EDIT LEAD -->
+<div class="overlay" id="mo-lead">
+  <div class="modal">
+    <div class="mh"><div class="mt" id="mo-lead-t">➕ Add Lead</div><button class="mx" onclick="cm('mo-lead')">✕</button></div>
+    <div class="mb">
+      <div class="fg fg2 mb14">
+        <div class="fgrp"><label>Doctor Name *</label><input id="f-name" placeholder="Dr Thando Mbeki"></div>
+        <div class="fgrp"><label>Specialty</label><input id="f-spec" list="spec-datalist" placeholder="Type or pick: Gynaecologist, Dermatologist…" autocomplete="off"><datalist id="spec-datalist"></datalist></div>
+        <div class="fgrp"><label>Hospital</label><input id="f-hosp" list="hospital-datalist" placeholder="Start typing: Netcare, Life, Lenmed…" autocomplete="off"><datalist id="hospital-datalist"></datalist></div>
+        <div class="fgrp"><label>Suburb</label><input id="f-sub" placeholder="Sunninghill"></div>
+        <div class="fgrp"><label>Phone</label><input id="f-ph" placeholder="011 XXX XXXX"></div>
+        <div class="fgrp"><label>Email</label><input id="f-em" type="email" placeholder="dr@practice.co.za"></div>
+        <div class="fgrp"><label>Website</label><input id="f-web" placeholder="https://…"></div>
+        <div class="fgrp"><label>GBP URL</label><input id="f-gbp" placeholder="maps.app.goo.gl/…"></div>
+        <div class="fgrp"><label>Instagram</label><input id="f-ig" placeholder="@drname"></div>
+        <div class="fgrp"><label>Review Count</label><input id="f-rev" type="number" placeholder="0"></div>
+      </div>
+      <div class="hr"></div>
+      <div class="fg fg3 mb14" style="margin-top:12px">
+        <div class="fgrp"><label>Stage</label><select id="f-stg"><option>Cold</option><option>Emailed</option><option>FU1</option><option>FU2</option><option>Break-up</option><option>Responded</option><option>Meeting Booked</option><option>Proposal Sent</option><option>Closed-Won</option><option>Closed-Lost</option></select></div>
+        <div class="fgrp"><label>Audit Status</label><select id="f-aud"><option>Pending</option><option>Produced</option><option>Sent</option></select></div>
+        <div class="fgrp"><label>Tier Pitched</label><select id="f-tier"><option>TBD</option><option>Essential</option><option>Professional</option><option>Authority</option></select></div>
+      </div>
+      <div class="fgrp mb14"><label>Priority (1–5)</label><div class="stars" id="f-stars"><span class="star on" onclick="setStar(1)">★</span><span class="star on" onclick="setStar(2)">★</span><span class="star on" onclick="setStar(3)">★</span><span class="star" onclick="setStar(4)">★</span><span class="star" onclick="setStar(5)">★</span></div></div>
+      <div class="fgrp"><label>Notes</label><textarea id="f-notes" placeholder="Intel, observations, referral source…"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-outline" onclick="cm('mo-lead')">Cancel</button><button class="btn btn-red" id="save-btn" onclick="saveLead()">💾 Save Lead</button></div>
+  </div>
+</div>
+
+<!-- MODAL: DETAIL -->
+<div class="overlay" id="mo-det">
+  <div class="modal" style="max-width:820px">
+    <div class="mh"><div class="mt">👤 Lead Detail</div><button class="mx" onclick="cm('mo-det')">✕</button></div>
+    <div class="mb" id="mo-det-b"></div>
+    <div class="mf"><button class="btn btn-outline" onclick="cm('mo-det')">Close</button><button class="btn btn-dark" id="det-edit">✏ Edit Lead</button></div>
+  </div>
+</div>
+
+<!-- MODAL: LOG ACTIVITY -->
+<div class="overlay" id="mo-act">
+  <div class="modal" style="max-width:440px">
+    <div class="mh"><div class="mt">⚡ Log Activity</div><button class="mx" onclick="cm('mo-act')">✕</button></div>
+    <div class="mb">
+      <div class="fg mb14">
+        <div class="fgrp"><label>Activity Type</label><select id="at-type"><option value="email">✉ Email Sent</option><option value="whatsapp">💬 WhatsApp</option><option value="call">📞 Called</option><option value="meeting">🤝 Meeting</option><option value="note">📌 Note</option></select></div>
+        <div class="fgrp"><label>Move Stage To (optional)</label><select id="at-stg"><option value="">— no change —</option><option>Cold</option><option>Emailed</option><option>FU1</option><option>FU2</option><option>Break-up</option><option>Responded</option><option>Meeting Booked</option><option>Proposal Sent</option><option>Closed-Won</option><option>Closed-Lost</option></select></div>
+        <div class="fgrp"><label>Update Audit (optional)</label><select id="at-aud"><option value="">— no change —</option><option>Pending</option><option>Produced</option><option>Sent</option></select></div>
+        <div class="fgrp"><label>Notes</label><textarea id="at-notes" rows="3" placeholder="What happened? Any intel to capture?"></textarea></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-outline" onclick="cm('mo-act')">Cancel</button><button class="btn btn-red" id="act-btn" onclick="logAct()">⚡ Log It</button></div>
+  </div>
+</div>
+
+<!-- MODAL: IMPORT -->
+<div class="overlay" id="mo-imp">
+  <div class="modal" style="max-width:580px">
+    <div class="mh"><div class="mt">⬆ Import Leads</div><button class="mx" onclick="cm('mo-imp')">✕</button></div>
+    <div class="mb">
+      <div class="alert alert-i mb14" style="margin-bottom:14px">
+        📥 <div><strong>Need a template?</strong> <a href="/template.xlsx" style="color:var(--blue);text-decoration:underline;font-weight:600">Download Excel template</a> with example rows pre-filled.</div>
+      </div>
+      <div class="drop-zone" id="dropzone" onclick="document.getElementById('file-inp').click()"
+           ondragover="dOver(event)" ondragleave="dLeave(event)" ondrop="dDrop(event)">
+        <div class="drop-icon">📂</div>
+        <div class="drop-title">Drop your spreadsheet here</div>
+        <div class="drop-sub">or click to browse · Excel (.xlsx, .xls) or CSV (.csv)<br>Headers are auto-mapped — any column names work</div>
+      </div>
+      <input type="file" id="file-inp" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFile(event)">
+      <div style="background:var(--surface-2);border-radius:7px;padding:11px 13px;margin-bottom:12px;border:1px solid var(--border)">
+        <div style="font-size:11.5px;font-weight:700;margin-bottom:7px;color:var(--text-2)">✅ Accepted column header names (use any variation):</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:10.5px;color:var(--text-3);font-family:'JetBrains Mono',monospace">
+          <span><strong style="color:var(--red)">Name</strong> / Dr Name / Doctor</span>
+          <span><strong style="color:var(--red)">Specialty</strong> / Type</span>
+          <span>Hospital / Practice / Clinic</span>
+          <span>Suburb / Area / Location</span>
+          <span>Phone / Tel / Mobile / Cell</span>
+          <span>Email / E-mail</span>
+          <span>Website / URL / Web</span>
+          <span>Instagram / IG</span>
+          <span>Reviews / Review Count</span>
+          <span>Stage / Status</span>
+          <span>Audit / Audit Status</span>
+          <span>Tier / Package / Plan</span>
+          <span>Priority / Score</span>
+          <span>Notes / Comments</span>
+        </div>
+      </div>
+      <div id="imp-status" style="display:none"></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:12px">
+        Restore a full backup?
+        <button class="btn btn-outline btn-sm" style="margin-left:5px" onclick="document.getElementById('json-inp').click()">Import JSON backup</button>
+        <input type="file" id="json-inp" accept=".json" style="display:none" onchange="handleJSON(event)">
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-outline" onclick="cm('mo-imp')">Close</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ═══ STATE ═══
+let leads=[], acts=[], kpis={}, checklist={};
+let sortF='name', sortD=1, editId=null, actId=null, starV=3;
+
+// ═══ API ═══
+async function api(path, opts={}) {
+  const res = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+  if (!res.ok) { const t=await res.text(); throw new Error(t||'Request failed'); }
+  return res.json();
+}
+
+// ═══ CRITICAL: refreshAll - updates every stat that depends on lead data ═══
+async function refreshAll() {
+  try {
+    const [l, a, t] = await Promise.all([api('/api/leads'), api('/api/activities'), api('/api/tasks')]);
+    leads = l; acts = a; allTasks = t;
+    await refreshDashboard();
+    badges();
+    // Refresh whichever page is active
+    const activePg = document.querySelector('.pg.on')?.id;
+    if (activePg === 'pg-leads') rLeads();
+    if (activePg === 'pg-kanban') rKanban();
+    if (activePg === 'pg-activity') rActs();
+    if (activePg === 'pg-clients') rClients();
+    if (activePg === 'pg-kpis') rKPIs();
+  } catch(e) { console.error('refreshAll failed:', e); }
+}
+
+async function refreshDashboard() {
+  try {
+    const st = await api('/api/stats');
+    const sk=(id,v,t,bid,pct)=>{document.getElementById(id).textContent=v;
+      const p=Math.min(v/t*100,100);
+      document.getElementById(bid).style.width=p+'%';
+      if(pct){const pe=document.getElementById(pct);pe.textContent=Math.round(p)+'%';
+        pe.className='kpct '+(p>=80?'good':p>=40?'warn':'bad');}};
+    sk('k-leads',st.total,300,'kb-l','kp-leads');
+    sk('k-audits',st.audits,300,'kb-a','kp-audits');
+    sk('k-emails',st.emails,600,'kb-e','kp-emails');
+    sk('k-meet',st.meetings,45,'kb-m','kp-meet');
+    sk('k-closed',st.closed,30,'kb-cl','kp-closed');
+    document.getElementById('k-mrr').textContent='R'+(st.mrr||0).toLocaleString();
+    document.getElementById('kb-mr').style.width=Math.min(st.mrr/150000*100,100)+'%';
+    const mpct=Math.round(Math.min(st.mrr/150000*100,100));
+    const mp=document.getElementById('kp-mrr');mp.textContent=mpct+'%';
+    mp.className='kpct '+(mpct>=80?'good':mpct>=40?'warn':'bad');
+    document.getElementById('k-cr').textContent=st.close_rate+'%';
+    document.getElementById('kb-cr').style.width=Math.min(st.close_rate,100)+'%';
+    document.getElementById('k-stale').textContent=st.stale;
+
+    // Funnel (colored bars per stage)
+    const STAGES=[['Cold','#9ca3af'],['Emailed','var(--blue)'],['FU1','var(--yellow)'],['FU2','var(--orange)'],['Responded','var(--teal)'],['Meeting Booked','var(--indigo)'],['Proposal Sent','var(--pink)'],['Closed-Won','var(--green)']];
+    const sm={}; (st.by_stage||[]).forEach(s=>sm[s.outreach_stage]=s.c);
+    const mx=Math.max(1,...STAGES.map(([s])=>sm[s]||0));
+    document.getElementById('d-funnel').innerHTML=STAGES.map(([s,c])=>{
+      const cnt=sm[s]||0, w=Math.round((cnt/mx)*100);
+      return `<div class="frow"><div class="flbl">${s}</div><div class="ftrack"><div class="fbar" style="width:${w}%;background:${c}">${cnt>0?`<span class="fcnt">${cnt}</span>`:''}</div></div></div>`;
+    }).join('');
+
+    // By specialty
+    const sp=(st.by_spec||[]).filter(s=>s.specialty).slice(0,8);
+    if(!sp.length){
+      document.getElementById('d-spec').innerHTML=`<div class="empty"><div class="empty-s">No leads yet</div></div>`;
+    } else {
+      const mxs=Math.max(1,...sp.map(s=>s.c));
+      const colors=['var(--red)','var(--blue)','var(--purple)','var(--green)','var(--orange)','var(--pink)','var(--teal)','var(--indigo)'];
+      document.getElementById('d-spec').innerHTML=sp.map((s,i)=>`
+        <div class="frow"><div class="flbl" style="min-width:130px">${s.specialty||'Unknown'}</div>
+          <div class="ftrack"><div class="fbar" style="width:${Math.round(s.c/mxs*100)}%;background:${colors[i%colors.length]}">${s.c>0?`<span class="fcnt">${s.c}</span>`:''}</div></div></div>`).join('');
+    }
+
+    // Stale leads
+    const staleL=leads.filter(l=>{
+      if(['Closed-Won','Closed-Lost'].includes(l.outreach_stage))return false;
+      const ts=l.last_touched?new Date(l.last_touched).getTime():0;
+      return (Date.now()-ts)>7*864e5;
+    }).slice(0,8);
+    document.getElementById('d-stale').innerHTML=staleL.length===0
+      ?`<div class="empty" style="padding:22px"><div style="font-size:13px;color:var(--green)">✅ All leads touched this week!</div></div>`
+      :staleL.map(l=>`<div onclick="openDet('${l.id}')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);cursor:pointer" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background=''">
+        <div><div style="font-size:13px;font-weight:700">${esc(l.name)}</div>
+        <div style="font-size:11px;color:var(--text-3);margin-top:2px"><span class="badge ${stC(l.outreach_stage)}">${l.outreach_stage}</span></div></div>
+        <div style="font-size:11px;color:var(--red);font-weight:700">${l.last_touched?dSince(l.last_touched)+'d ago':'Never'}</div></div>`).join('');
+
+    // Recent activity
+    const ra=(acts||[]).slice(0,10);
+    document.getElementById('d-acts').innerHTML=ra.length===0
+      ?`<div class="empty"><div class="empty-s">No activity yet · log touches on leads to see them here</div></div>`
+      :`<div class="afeed">${ra.map(a=>aHTML(a,true)).join('')}</div>`;
+  } catch(e) { console.error('dashboard refresh:',e); }
+}
+
+// ═══ NAV ═══
+const TITLES={dashboard:['Dashboard','📊'],playbook:['28-Day Playbook','🗓️'],calendar:['Calendar','📅'],leads:['Lead Database','👥'],kanban:['Pipeline Board','🎯'],activity:['Activity Log','📋'],clients:['Signed Clients','⭐'],kpis:['KPI Tracker','📈'],hospitals:['Target Hospitals','🏥'],agents:['AI Agent Prompts','🤖'],scripts:['Scripts & Templates','📝'],risk:['Risk Register','⚠️']};
+function nav(p) {
+  document.querySelectorAll('.pg').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(el=>el.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelectorAll('.ni').forEach(el=>{if(el.getAttribute('onclick')===`nav('${p}')`)el.classList.add('on')});
+  document.getElementById('ptitle').textContent=TITLES[p][0];
+  document.getElementById('p-emoji').textContent=TITLES[p][1];
+  ({dashboard:refreshDashboard,leads:lLeads,kanban:lKanban,activity:lActs,clients:lClients,kpis:lKPIs,playbook:lPlaybook,calendar:lCalendar,hospitals:lHospitals}[p]||(()=>{}))();
+}
+
+// Click a dashboard tile → navigate + preset a filter
+function navFilter(page, filterField, value) {
+  nav(page);
+  setTimeout(()=>{
+    if(page==='leads'){
+      if(filterField==='stale'){
+        // Special: filter to stale leads by sorting last_touched asc and showing untouched first
+        // We'll just switch to leads page; user can see the stale list from dashboard too
+        document.getElementById('srch').value='';
+        // Set a pseudo-filter: leave all filters clear, leads view will show them
+      } else {
+        // If value contains comma, it's a multi-match — we handle by setting first one
+        // Better: set to the comma list so rLeads matches any
+        const el = document.getElementById(filterField);
+        if(el){
+          // If the select has the exact value, use it. If it's a multi-match, we set a flag.
+          if(value.includes(',')){
+            window._multiFilter = {field: filterField, values: value.split(',')};
+            el.value = '';
+          } else {
+            window._multiFilter = null;
+            el.value = value;
+          }
+        }
+      }
+      rLeads();
+    } else if(page==='activity'){
+      const el = document.getElementById(filterField);
+      if(el) el.value = value;
+      rActs();
+    }
+  }, 60);
+}
+function stab(btn,id){const p=btn.closest('.card,.pg');p.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));p.querySelectorAll('.tpane').forEach(c=>c.classList.remove('on'));btn.classList.add('on');document.getElementById('tab-'+id).classList.add('on')}
+
+// ═══ LEADS TABLE ═══
+let selectedLeads = new Set();
+
+async function lLeads(){leads=await api('/api/leads');rLeads()}
+
+function rLeads(){
+  const q=(document.getElementById('srch')?.value||'').toLowerCase();
+  const fs=document.getElementById('fspec')?.value||'';
+  const fst=document.getElementById('fstage')?.value||'';
+  const fa=document.getElementById('faudit')?.value||'';
+  const ft=document.getElementById('ftier')?.value||'';
+  const fp=document.getElementById('fprio')?.value||'';
+  const mf = window._multiFilter;
+
+  let f=leads.filter(l=>{
+    if(q&&!`${l.name} ${l.suburb||''} ${l.hospital||''}`.toLowerCase().includes(q))return false;
+    if(fs&&l.specialty!==fs)return false;
+    if(fst&&l.outreach_stage!==fst)return false;
+    if(fa&&l.audit_status!==fa)return false;
+    if(ft&&l.tier_pitched!==ft)return false;
+    if(fp&&String(l.priority_score)!==fp)return false;
+    // Multi-filter from dashboard drill-down
+    if(mf){
+      if(!mf.values.includes(l[mf.field==='faudit'?'audit_status':mf.field==='fstage'?'outreach_stage':mf.field]))return false;
+    }
+    return true;
+  });
+  f.sort((a,b)=>{const av=(a[sortF]||'').toString().toLowerCase(),bv=(b[sortF]||'').toString().toLowerCase();return av<bv?-sortD:av>bv?sortD:0});
+  document.getElementById('llbl').textContent=`${f.length} lead${f.length!==1?'s':''}`;
+  const tb=document.getElementById('ltbody');
+  if(!f.length){tb.innerHTML=`<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--text-3)">${!leads.length?'<div style="font-size:32px;margin-bottom:8px">👥</div><div style="font-size:14px;font-weight:700;color:var(--text-2);margin-bottom:4px">No leads yet</div><div style="font-size:12px">Click <strong>+ Add Lead</strong> or use <strong>Import</strong> to upload your spreadsheet':'No leads match your filters'}</td></tr>`;updateBulkBar();return;}
+  tb.innerHTML=f.map(l=>`<tr class="${selectedLeads.has(l.id)?'selected':''}" style="cursor:pointer">
+    <td style="text-align:center" onclick="event.stopPropagation()">
+      <input type="checkbox" class="row-check" ${selectedLeads.has(l.id)?'checked':''} onchange="toggleRow('${l.id}',this.checked)">
+    </td>
+    <td onclick="openDet('${l.id}')"><div class="tn">${esc(l.name)}</div><div class="tsub">${l.id.substring(0,12)}…</div></td>
+    <td onclick="openDet('${l.id}')"><span class="sp ${spC(l.specialty)}">${l.specialty||'—'}</span></td>
+    <td onclick="openDet('${l.id}')">${esc(l.hospital||'—')}</td>
+    <td onclick="openDet('${l.id}')">${esc(l.suburb||'—')}</td>
+    <td onclick="openDet('${l.id}')"><span class="badge ${stC(l.outreach_stage)}">${l.outreach_stage||'Cold'}</span></td>
+    <td onclick="openDet('${l.id}')"><span class="badge ${auC(l.audit_status)}">${l.audit_status||'Pending'}</span></td>
+    <td onclick="openDet('${l.id}')"><span class="badge ${tiC(l.tier_pitched)}">${l.tier_pitched||'TBD'}</span></td>
+    <td onclick="openDet('${l.id}')">${stars(l.priority_score||0)}</td>
+    <td onclick="openDet('${l.id}')" style="font-size:11px;color:var(--text-3)">${l.last_touched?dSince(l.last_touched)+'d ago':'—'}</td>
+    <td><div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+      <button class="btn btn-outline btn-sm" onclick="openAct('${l.id}')">⚡ Touch</button>
+      <button class="btn btn-danger btn-sm" onclick="delLead('${l.id}')">✕</button>
+    </div></td>
+  </tr>`).join('');
+  updateBulkBar();
+  // Sync "select all" checkbox state
+  const chkAll=document.getElementById('chk-all');
+  if(chkAll){
+    const allChecked = f.length>0 && f.every(l=>selectedLeads.has(l.id));
+    chkAll.checked = allChecked;
+    chkAll.indeterminate = !allChecked && f.some(l=>selectedLeads.has(l.id));
+  }
+}
+
+function toggleRow(id, checked){
+  if(checked) selectedLeads.add(id); else selectedLeads.delete(id);
+  // Update the row's visual state without re-render for responsiveness
+  const rows = document.querySelectorAll('#ltbody tr');
+  rows.forEach(r=>{
+    const cb = r.querySelector('.row-check');
+    if(cb){
+      const rowId = cb.getAttribute('onchange').match(/'([^']+)'/)[1];
+      r.classList.toggle('selected', selectedLeads.has(rowId));
+    }
+  });
+  updateBulkBar();
+  // Sync header
+  const chkAll=document.getElementById('chk-all');
+  if(chkAll){
+    const allCbs = [...document.querySelectorAll('.row-check')];
+    const allChecked = allCbs.length>0 && allCbs.every(c=>c.checked);
+    chkAll.checked = allChecked;
+    chkAll.indeterminate = !allChecked && allCbs.some(c=>c.checked);
+  }
+}
+
+function toggleAll(checked){
+  const visible = [...document.querySelectorAll('#ltbody .row-check')];
+  visible.forEach(cb=>{
+    const id = cb.getAttribute('onchange').match(/'([^']+)'/)[1];
+    if(checked) selectedLeads.add(id); else selectedLeads.delete(id);
+    cb.checked = checked;
+    cb.closest('tr').classList.toggle('selected', checked);
+  });
+  updateBulkBar();
+}
+
+function updateBulkBar(){
+  const bar = document.getElementById('bulk-bar');
+  const n = selectedLeads.size;
+  if(n===0){ bar.style.display='none'; }
+  else { bar.style.display='flex'; document.getElementById('bulk-n').textContent=n; }
+}
+
+function bulkClear(){
+  selectedLeads.clear();
+  rLeads();
+}
+
+async function bulkStage(newStage){
+  if(!newStage || selectedLeads.size===0) return;
+  const ids = [...selectedLeads];
+  if(!confirm(`Move ${ids.length} lead${ids.length!==1?'s':''} to "${newStage}"?`)){
+    document.getElementById('bulk-stage').value='';
+    return;
+  }
+  // Update each via stage endpoint (parallel but small batch)
+  try{
+    await Promise.all(ids.map(id => api(`/api/leads/${id}/stage`, {method:'PUT', body: JSON.stringify({stage:newStage})})));
+    toast(`${ids.length} leads moved to ${newStage} ✓`,'ok');
+    selectedLeads.clear();
+    await refreshAll();
+  }catch(e){
+    toast('Bulk stage change failed: '+e.message,'err');
+  }
+  document.getElementById('bulk-stage').value='';
+}
+
+async function bulkDelete(){
+  if(selectedLeads.size===0) return;
+  const n = selectedLeads.size;
+  if(!confirm(`Delete ${n} lead${n!==1?'s':''}? This cannot be undone.`)) return;
+  try{
+    await api('/api/leads/bulk-delete', {method:'POST', body: JSON.stringify({ids:[...selectedLeads]})});
+    selectedLeads.clear();
+    await refreshAll();
+    toast(`Deleted ${n} lead${n!==1?'s':''} ✓`,'ok');
+  }catch(e){
+    toast('Bulk delete failed: '+e.message,'err');
+  }
+}
+
+// ═══ BATCH EMAIL SENDER ═══
+// Workflow: select leads → click Batch Draft Emails → review table → Open All
+// fires real anchor-tag mailto clicks in sequence so each one opens naturally.
+function openBatchEmails(){
+  if(selectedLeads.size === 0){ toast('Select leads first','err'); return; }
+  const picked = leads.filter(l => selectedLeads.has(l.id));
+  const withEmail = picked.filter(l => (l.email||'').trim());
+  const noEmail = picked.filter(l => !(l.email||'').trim());
+  if(withEmail.length === 0){
+    toast(`None of the ${picked.length} selected leads have an email address`,'err');
+    return;
+  }
+
+  // Build drafts for each
+  const drafts = withEmail.map(lead => {
+    const d = draftEmail(lead);
+    return { lead, to: lead.email, subject: d.subject, body: d.body, stage: lead.outreach_stage||'Cold', checked: true };
+  });
+
+  let mo = document.getElementById('mo-batch');
+  if(!mo){
+    mo = document.createElement('div');
+    mo.className = 'overlay';
+    mo.id = 'mo-batch';
+    mo.innerHTML = `<div class="modal" style="max-width:920px"></div>`;
+    document.body.appendChild(mo);
+    mo.addEventListener('click', e => { if(e.target===mo) mo.classList.remove('open'); });
+  }
+  window._batchDrafts = drafts;
+  renderBatchModal(noEmail.length);
+  mo.classList.add('open');
+}
+
+function renderBatchModal(skipped){
+  const drafts = window._batchDrafts || [];
+  const mo = document.getElementById('mo-batch');
+  const checkedCount = drafts.filter(d => d.checked).length;
+
+  const rows = drafts.map((d, i) => {
+    const stageBadge = `<span class="badge ${stC(d.stage)}">${d.stage}</span>`;
+    return `<tr>
+      <td style="width:32px;text-align:center">
+        <input type="checkbox" ${d.checked?'checked':''} onchange="toggleBatchDraft(${i}, this.checked)" style="accent-color:var(--red);cursor:pointer">
+      </td>
+      <td style="font-weight:600;font-size:12px">${esc(d.lead.name)}</td>
+      <td>${stageBadge}</td>
+      <td style="font-size:11px;color:var(--text-3)">${esc(d.to)}</td>
+      <td style="font-size:11px">${esc(d.subject.substring(0,50))}${d.subject.length>50?'…':''}</td>
+      <td style="width:90px;text-align:center">
+        <a href="${buildMailto(d.to, d.subject, d.body)}" class="btn btn-outline btn-sm"
+           target="_blank" onclick="markBatchOpened(${i})">Open</a>
+      </td>
+    </tr>`;
+  }).join('');
+
+  mo.querySelector('.modal').innerHTML = `
+    <div class="mh">
+      <div class="mt">📧 Batch Draft Emails — ${drafts.length} lead${drafts.length!==1?'s':''}</div>
+      <button class="mx" onclick="cm('mo-batch')">✕</button>
+    </div>
+    <div class="mb">
+      <div class="alert alert-i mb14">
+        📬 <div>
+          Each row uses the <strong>stage-matched template</strong> (Cold→Email A, Emailed→FU1, etc.) with the doctor's details pre-filled.
+          Tick the ones you want to send, then click <strong>Open All Selected</strong> — we'll open one mailto link at a time with a short delay so your email app can keep up.
+          ${skipped > 0 ? `<div style="margin-top:6px;color:var(--orange);font-weight:600">⚠ ${skipped} selected lead${skipped!==1?'s':''} had no email and ${skipped!==1?'were':'was'} skipped.</div>` : ''}
+        </div>
+      </div>
+      <div style="max-height:440px;overflow-y:auto;border:1px solid var(--border);border-radius:7px">
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead style="position:sticky;top:0;background:var(--surface-2);z-index:2">
+            <tr>
+              <th style="padding:9px;text-align:center;border-bottom:1px solid var(--border)">
+                <input type="checkbox" id="batch-all" checked onchange="toggleAllBatch(this.checked)" style="accent-color:var(--red);cursor:pointer">
+              </th>
+              <th style="padding:9px;text-align:left;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)">Doctor</th>
+              <th style="padding:9px;text-align:left;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)">Stage</th>
+              <th style="padding:9px;text-align:left;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)">Email</th>
+              <th style="padding:9px;text-align:left;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3)">Subject</th>
+              <th style="padding:9px;text-align:center;border-bottom:1px solid var(--border)"></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:10px;padding:9px 12px;background:var(--surface-2);border-radius:6px;line-height:1.55">
+        💡 <strong>How this works on Mac:</strong> "Open All" triggers mailto: links one-by-one with a 700ms gap.
+        Your default email app (Outlook / Mail) will open each draft in a new compose window — review and send, then move to the next.
+        If Outlook doesn't register, check System Settings → Mail → Default email reader.
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn btn-outline" onclick="cm('mo-batch')">Cancel</button>
+      <button class="btn btn-outline" onclick="copyAllBatch()">📋 Copy All as Text</button>
+      <button class="btn btn-purple" id="batch-go" onclick="fireAllBatch()">⚡ Open ${checkedCount} Selected</button>
+    </div>`;
+}
+
+function toggleBatchDraft(i, checked){
+  window._batchDrafts[i].checked = checked;
+  // Just update the button count — don't re-render whole table (preserves scroll)
+  const checkedCount = window._batchDrafts.filter(d => d.checked).length;
+  const btn = document.getElementById('batch-go');
+  if(btn) btn.textContent = `⚡ Open ${checkedCount} Selected`;
+}
+
+function toggleAllBatch(checked){
+  window._batchDrafts.forEach(d => d.checked = checked);
+  // Update row checkboxes visually
+  document.querySelectorAll('#mo-batch tbody input[type="checkbox"]').forEach(cb => cb.checked = checked);
+  const btn = document.getElementById('batch-go');
+  if(btn) btn.textContent = `⚡ Open ${checked ? window._batchDrafts.length : 0} Selected`;
+}
+
+function markBatchOpened(i){
+  // Individual row "Open" button — just mark it done visually
+  const d = window._batchDrafts[i];
+  if(!d) return;
+  d.opened = true;
+  setTimeout(() => {
+    if(confirm(`Opened draft for ${d.lead.name}.\n\nLog as "Email Sent" and advance stage?`)){
+      quickLogEmail(d.lead.id);
+    }
+  }, 400);
+}
+
+async function fireAllBatch(){
+  const drafts = (window._batchDrafts || []).filter(d => d.checked);
+  if(drafts.length === 0){ toast('Nothing selected','err'); return; }
+  if(drafts.length > 15){
+    if(!confirm(`Open ${drafts.length} drafts in sequence? Your email app may get overwhelmed beyond 10-15. Proceed?`)) return;
+  }
+
+  // We need a real user gesture for EACH window.open / mailto click.
+  // Technique: create a temp <a> for each, click programmatically inside the user-gesture window.
+  // Browsers allow a chain of popups from one gesture if fired without await-gaps over async awaits.
+  // We open the FIRST via direct click (preserves gesture), then timer-fire the rest — most Macs handle this fine.
+  const mfBtn = document.getElementById('batch-go');
+  if(mfBtn){ mfBtn.disabled = true; mfBtn.textContent = 'Opening…'; }
+
+  let fired = 0;
+  for(let i = 0; i < drafts.length; i++){
+    const d = drafts[i];
+    const url = buildMailto(d.to, d.subject, d.body);
+    // Use a temp anchor so the mailto: handler fires
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_self';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    fired++;
+    // Stagger — browsers + email apps can't handle instant floods
+    await new Promise(r => setTimeout(r, 700));
+  }
+
+  if(mfBtn){ mfBtn.disabled = false; mfBtn.textContent = `✓ Opened ${fired} drafts`; }
+
+  // Offer to batch-log all as sent
+  setTimeout(() => {
+    if(confirm(`Fired ${fired} email drafts.\n\nLog ALL as "Email Sent" activities and advance their stages? (You can still cancel individual sends in your email app.)`)){
+      batchLogSent(drafts.map(d => d.lead.id));
+    }
+  }, 900);
+}
+
+async function batchLogSent(leadIds){
+  let logged = 0;
+  for(const lid of leadIds){
+    try{
+      await quickLogEmail(lid);
+      logged++;
+    }catch(e){}
+  }
+  toast(`Logged ${logged}/${leadIds.length} as sent ✓`, 'ok');
+  cm('mo-batch');
+  bulkClear();
+  await refreshAll();
+}
+
+function copyAllBatch(){
+  const drafts = (window._batchDrafts || []).filter(d => d.checked);
+  if(drafts.length === 0){ toast('Nothing selected','err'); return; }
+  const text = drafts.map((d, i) =>
+    `═══ ${i+1}. ${d.lead.name} (${d.stage}) ═══\nTo: ${d.to}\nSubject: ${d.subject}\n\n${d.body}\n`
+  ).join('\n\n');
+  navigator.clipboard.writeText(text).then(() => {
+    toast(`${drafts.length} drafts copied to clipboard ✓`,'ok');
+  });
+}
+
+function srt(f){sortF===f?sortD*=-1:(sortF=f,sortD=1);rLeads()}
+function clearF(){['srch','fspec','fstage','faudit','ftier','fprio'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});window._multiFilter=null;rLeads()}
+
+// ═══ KANBAN (drag & drop) ═══
+const KSTAGES=[['Cold','#9ca3af'],['Emailed','var(--blue)'],['FU1','var(--yellow)'],['FU2','var(--orange)'],['Break-up','var(--purple)'],['Responded','var(--teal)'],['Meeting Booked','var(--indigo)'],['Proposal Sent','var(--pink)'],['Closed-Won','var(--green)'],['Closed-Lost','var(--red)']];
+async function lKanban(){if(!leads.length)leads=await api('/api/leads');rKanban()}
+function rKanban(){
+  document.getElementById('kboard').innerHTML=KSTAGES.map(([s,c])=>{
+    const sl=leads.filter(l=>l.outreach_stage===s);
+    return `<div class="kcol" data-stage="${s}" ondragover="kDragOver(event)" ondragleave="kDragLeave(event)" ondrop="kDrop(event)">
+      <div class="kcol-h"><div class="kcol-lbl"><span class="kcol-dot" style="background:${c}"></span>${s}</div>
+        <div class="kcol-n">${sl.length}</div></div>
+      <div class="kcards">${sl.length===0?`<div class="kcol-empty">Drop here</div>`:sl.map(l=>`
+        <div class="kcard-mini" draggable="true" data-lead-id="${l.id}"
+             ondragstart="kDragStart(event,'${l.id}')" ondragend="kDragEnd(event)"
+             onclick="openDet('${l.id}')">
+          <div class="kcard-name">${esc(l.name)}</div>
+          <div class="kcard-meta"><span>${l.specialty||'—'}</span>
+            <div class="pdots">${[1,2,3,4,5].map(i=>`<div class="pd${i<=(l.priority_score||0)?' on':''}"></div>`).join('')}</div>
+          </div></div>`).join('')}
+      </div></div>`;
+  }).join('');
+}
+
+function kDragStart(e, leadId){
+  e.dataTransfer.setData('text/plain', leadId);
+  e.dataTransfer.effectAllowed = 'move';
+  e.target.classList.add('dragging');
+}
+function kDragEnd(e){
+  e.target.classList.remove('dragging');
+  document.querySelectorAll('.kcol.drag-over').forEach(c=>c.classList.remove('drag-over'));
+}
+function kDragOver(e){
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  const col = e.currentTarget;
+  document.querySelectorAll('.kcol.drag-over').forEach(c=>{if(c!==col)c.classList.remove('drag-over')});
+  col.classList.add('drag-over');
+}
+function kDragLeave(e){
+  // Only remove if actually leaving the column (not moving between children)
+  if(e.currentTarget.contains(e.relatedTarget))return;
+  e.currentTarget.classList.remove('drag-over');
+}
+async function kDrop(e){
+  e.preventDefault();
+  const col = e.currentTarget;
+  col.classList.remove('drag-over');
+  const leadId = e.dataTransfer.getData('text/plain');
+  const newStage = col.getAttribute('data-stage');
+  const lead = leads.find(l=>l.id===leadId);
+  if(!lead || lead.outreach_stage===newStage) return;
+  // Optimistic update
+  const oldStage = lead.outreach_stage;
+  lead.outreach_stage = newStage;
+  lead.last_touched = new Date().toISOString();
+  rKanban();
+  try{
+    await api(`/api/leads/${leadId}/stage`, {method:'PUT', body: JSON.stringify({stage:newStage})});
+    toast(`${lead.name} → ${newStage} ✓`,'ok');
+    // Refresh stats etc. but don't re-fetch leads (already correct locally)
+    await refreshDashboard();
+    badges();
+    // Refresh activities since the drag creates one
+    acts = await api('/api/activities');
+  }catch(err){
+    // Revert on failure
+    lead.outreach_stage = oldStage;
+    rKanban();
+    toast('Drag failed: '+err.message, 'err');
+  }
+}
+
+// ═══ ACTIVITY ═══
+async function lActs(){acts=await api('/api/activities');rActs()}
+function rActs(){
+  const f=document.getElementById('afilter')?.value||'';
+  const d=f?acts.filter(a=>a.type===f):acts;
+  document.getElementById('ag').innerHTML=d.length===0
+    ?`<div class="empty"><div class="empty-i">📋</div><div class="empty-t">No activity yet</div><div class="empty-s">Touches you log on leads will show here</div></div>`
+    :`<div class="afeed">${d.map(a=>aHTML(a,true)).join('')}</div>`;
+}
+function aHTML(a,sl){
+  const l=leads.find(x=>x.id===a.lead_id);
+  const ic={email:'✉',whatsapp:'💬',call:'📞',meeting:'🤝',note:'📌',stage:'↔'};
+  return `<div class="aitem"><div class="aicon ai-${a.type}">${ic[a.type]||'·'}</div>
+    <div style="flex:1"><div class="atxt">${sl&&l?`<strong>${esc(l.name)}</strong> · `:''}${esc(a.notes||a.type)}</div>
+    <div class="ats">${fmtD(a.ts)}</div></div></div>`;
+}
+
+// ═══ CLIENTS ═══
+// ═══ CLIENTS (with fulfillment tracking) ═══
+let allTasks = [];  // All tasks cached globally
+let packages = null;  // Package definitions from backend
+
+async function lClients(){
+  if(!leads.length) leads = await api('/api/leads');
+  if(!packages) packages = await api('/api/packages');
+  allTasks = await api('/api/tasks');
+  rClients();
+}
+
+function rClients(){
+  const cl = leads.filter(l=>l.outreach_stage==='Closed-Won');
+  const el = document.getElementById('cgrid');
+  if(!cl.length){
+    el.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      <div class="empty-i">⭐</div>
+      <div class="empty-t">No signed clients yet</div>
+      <div class="empty-s">Move a lead to Closed-Won to see it here</div></div>`;
+    return;
+  }
+  const tv = {Essential:4950, Professional:7950, Authority:12950, TBD:7950};
+  const tierColor = {Essential:'var(--green)', Professional:'var(--yellow)', Authority:'var(--red)', TBD:'var(--text-3)'};
+
+  el.innerHTML = cl.map(l => {
+    const tier = l.tier_pitched || 'TBD';
+    const fee = tv[tier] || 7950;
+    // Find tasks for this client
+    const myTasks = allTasks.filter(t => t.lead_id === l.id);
+    const done = myTasks.filter(t => t.status === 'Done').length;
+    const total = myTasks.length;
+    const pct = total > 0 ? Math.round(done/total*100) : 0;
+    const overdue = myTasks.filter(t => t.status !== 'Done' && t.due_date && new Date(t.due_date) < new Date()).length;
+
+    return `<div class="client-card" onclick="openClientHub('${l.id}')">
+      <div class="client-card-head" style="border-bottom-color:${tierColor[tier]}">
+        <div style="flex:1">
+          <div style="font-family:'Plus Jakarta Sans';font-size:15px;font-weight:800;margin-bottom:3px">${esc(l.name)}</div>
+          <div style="font-size:11px;color:var(--text-3)">${l.specialty||'—'} · ${l.suburb||'—'}</div>
+        </div>
+        <span class="badge ${tiC(tier)}">${tier}</span>
+      </div>
+      <div class="client-card-body">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px">R${fee.toLocaleString()}<span style="font-size:11px;color:var(--text-3);font-weight:500">/mo</span></span>
+          ${total > 0 ? `<span style="font-size:11px;color:var(--text-3)">${done}/${total} tasks</span>` : '<span style="font-size:11px;color:var(--text-3)">No package applied</span>'}
+        </div>
+        ${total > 0 ? `
+          <div class="client-progress"><div class="client-progress-bar" style="width:${pct}%;background:${pct>=80?'var(--green)':pct>=40?'var(--blue)':'var(--orange)'}"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:6px">
+            <span>${pct}% complete</span>
+            ${overdue > 0 ? `<span style="color:var(--red);font-weight:600">⚠ ${overdue} overdue</span>` : '<span style="color:var(--green)">✓ On track</span>'}
+          </div>
+        ` : `
+          <div style="padding:6px 0;font-size:11px;color:var(--orange);font-weight:600">
+            📦 Click to select a package and apply fulfillment tasks
+          </div>
+        `}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ CLIENT HUB (fulfillment dashboard) ═══
+let hubLeadId = null;   // Which client is currently open
+let hubActiveMonth = 1; // Month filter
+let hubActiveTab = 'tasks';  // tasks | package | activity
+let selectedPkg = null; // Package being selected in picker
+
+async function openClientHub(leadId){
+  hubLeadId = leadId;
+  hubActiveMonth = 1;
+  hubActiveTab = 'tasks';
+
+  const lead = leads.find(l => l.id === leadId);
+  if(!lead) return;
+
+  // Fetch latest data
+  const [tasks, meta, activities] = await Promise.all([
+    api(`/api/tasks?lead_id=${leadId}`),
+    api(`/api/client-meta/${leadId}`),
+    api(`/api/activities?lead_id=${leadId}`)
+  ]);
+  if(!packages) packages = await api('/api/packages');
+
+  // Make sure modal exists
+  let mo = document.getElementById('mo-chub');
+  if(!mo){
+    mo = document.createElement('div');
+    mo.className = 'overlay';
+    mo.id = 'mo-chub';
+    mo.innerHTML = `<div class="modal" style="max-width:920px"></div>`;
+    document.body.appendChild(mo);
+    mo.addEventListener('click', e => { if(e.target===mo) mo.classList.remove('open'); });
+  }
+  mo.classList.add('open');
+  renderClientHub(lead, tasks, meta, activities);
+}
+
+function renderClientHub(lead, tasks, meta, activities){
+  const mo = document.getElementById('mo-chub');
+  const tier = lead.tier_pitched || 'TBD';
+  const tv = {Essential:4950, Professional:7950, Authority:12950, TBD:7950};
+  const fee = (meta.monthly_fee || tv[tier] || 7950);
+  const contractMonths = meta.contract_months || 6;
+  const contractStart = meta.contract_start || (lead.last_touched || '').substring(0,10);
+  const totalContractValue = fee * contractMonths;
+
+  const done = tasks.filter(t => t.status === 'Done').length;
+  const total = tasks.length;
+  const pct = total > 0 ? Math.round(done/total*100) : 0;
+  const overdue = tasks.filter(t => t.status !== 'Done' && t.due_date && new Date(t.due_date) < new Date()).length;
+  const dueSoon = tasks.filter(t => {
+    if(t.status === 'Done' || !t.due_date) return false;
+    const days = (new Date(t.due_date) - new Date()) / 86400000;
+    return days >= 0 && days <= 7;
+  }).length;
+
+  const contactLinks = [
+    lead.phone ? `<a href="tel:${lead.phone}" class="dlink">📞 ${lead.phone}</a>` : '',
+    lead.email ? `<a href="mailto:${lead.email}" class="dlink">✉ ${lead.email}</a>` : '',
+    lead.phone ? `<a href="https://wa.me/27${(lead.phone||'').replace(/^0/,'').replace(/\D/g,'')}" target="_blank" class="dlink">💬 WhatsApp</a>` : '',
+    lead.website ? `<a href="${lead.website.startsWith('http')?lead.website:'https://'+lead.website}" target="_blank" class="dlink">🌐 Website</a>` : '',
+  ].filter(Boolean).join('');
+
+  mo.querySelector('.modal').innerHTML = `
+    <div class="mh" style="padding:0;border-bottom:none">
+      <button class="mx" onclick="cm('mo-chub')" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.2);color:#fff;z-index:10">✕</button>
+    </div>
+    <div class="mb" style="padding:0">
+      <div class="chub-head">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div>
+            <div class="chub-name">${esc(lead.name)}</div>
+            <div class="chub-meta">
+              <span>🩺 ${lead.specialty||'—'}</span>
+              <span>🏥 ${lead.hospital||'—'}</span>
+              <span>📍 ${lead.suburb||'—'}</span>
+            </div>
+          </div>
+          <span class="badge" style="background:rgba(255,255,255,.25);color:#fff;font-size:12px;padding:5px 12px">${tier === 'TBD' ? '⚠ No Package' : tier + ' · R' + fee.toLocaleString() + '/mo'}</span>
+        </div>
+      </div>
+
+      <div style="padding:0 22px 22px">
+        ${contactLinks ? `<div class="dcontacts" style="margin-bottom:16px">${contactLinks}</div>` : ''}
+
+        <!-- Hub stats -->
+        <div class="chub-stats">
+          <div class="chub-stat">
+            <div class="chub-stat-lbl">Progress</div>
+            <div class="chub-stat-val">${pct}%</div>
+            <div class="chub-stat-sub">${done}/${total} tasks done</div>
+          </div>
+          <div class="chub-stat">
+            <div class="chub-stat-lbl">Overdue</div>
+            <div class="chub-stat-val" style="color:${overdue>0?'var(--red)':'var(--green)'}">${overdue}</div>
+            <div class="chub-stat-sub">${overdue>0?'needs attention':'on track'}</div>
+          </div>
+          <div class="chub-stat">
+            <div class="chub-stat-lbl">Due This Week</div>
+            <div class="chub-stat-val" style="color:var(--blue)">${dueSoon}</div>
+            <div class="chub-stat-sub">next 7 days</div>
+          </div>
+          <div class="chub-stat">
+            <div class="chub-stat-lbl">Contract Value</div>
+            <div class="chub-stat-val">R${(totalContractValue/1000).toFixed(0)}K</div>
+            <div class="chub-stat-sub">${contractMonths} months · ${contractStart||'—'}</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="hub-tabs">
+          <button class="hub-tab ${hubActiveTab==='tasks'?'on':''}" onclick="hubTab('tasks')">📋 Tasks ${total > 0 ? `<span class="tm-n" style="background:var(--surface-2);border-radius:10px;padding:1px 6px;font-size:10px">${total}</span>`:''}</button>
+          <button class="hub-tab ${hubActiveTab==='package'?'on':''}" onclick="hubTab('package')">📦 Package</button>
+          <button class="hub-tab ${hubActiveTab==='activity'?'on':''}" onclick="hubTab('activity')">⚡ Activity</button>
+          <button class="hub-tab ${hubActiveTab==='details'?'on':''}" onclick="hubTab('details')">👤 Details</button>
+        </div>
+
+        <!-- Tab panes -->
+        <div class="hub-tab-pane ${hubActiveTab==='tasks'?'on':''}" id="hub-pane-tasks">
+          ${renderTasksPane(tasks, lead, contractMonths)}
+        </div>
+        <div class="hub-tab-pane ${hubActiveTab==='package'?'on':''}" id="hub-pane-package">
+          ${renderPackagePane(lead, tier, meta)}
+        </div>
+        <div class="hub-tab-pane ${hubActiveTab==='activity'?'on':''}" id="hub-pane-activity">
+          ${renderActivityPane(activities, lead)}
+        </div>
+        <div class="hub-tab-pane ${hubActiveTab==='details'?'on':''}" id="hub-pane-details">
+          ${renderDetailsPane(lead)}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderTasksPane(tasks, lead, contractMonths){
+  if(tasks.length === 0){
+    return `<div class="empty" style="padding:30px">
+      <div class="empty-i">📋</div>
+      <div class="empty-t">No tasks yet</div>
+      <div class="empty-s">Apply a package template from the <strong>📦 Package</strong> tab, or add custom tasks below</div>
+      <button class="btn btn-red" style="margin-top:14px" onclick="hubTab('package')">📦 Select a Package</button>
+      <button class="btn btn-outline" style="margin-top:14px;margin-left:6px" onclick="addTaskPrompt()">+ Add Custom Task</button>
+    </div>`;
+  }
+
+  // Group by month
+  const byMonth = {};
+  tasks.forEach(t => {
+    const m = t.month_num || 1;
+    if(!byMonth[m]) byMonth[m] = [];
+    byMonth[m].push(t);
+  });
+  const months = Object.keys(byMonth).map(Number).sort((a,b)=>a-b);
+
+  const monthTabs = months.map(m => {
+    const mTasks = byMonth[m];
+    const mDone = mTasks.filter(t => t.status==='Done').length;
+    return `<button class="month-tab ${hubActiveMonth===m?'on':''}" onclick="setHubMonth(${m})">
+      Month ${m} <span class="tm-n">${mDone}/${mTasks.length}</span>
+    </button>`;
+  }).join('');
+
+  const currentTasks = byMonth[hubActiveMonth] || [];
+  // Sort: overdue + not done first, then by due date, then by priority
+  const prioOrder = {High:0, Medium:1, Low:2};
+  currentTasks.sort((a,b) => {
+    if((a.status==='Done') !== (b.status==='Done')) return a.status==='Done' ? 1 : -1;
+    if(a.due_date !== b.due_date){
+      if(!a.due_date) return 1;
+      if(!b.due_date) return -1;
+      return a.due_date < b.due_date ? -1 : 1;
+    }
+    return (prioOrder[a.priority]||1) - (prioOrder[b.priority]||1);
+  });
+
+  return `
+    <div class="chub-section-head">
+      <div class="chub-section-title">📋 Monthly Fulfillment Tasks</div>
+      <button class="btn btn-red btn-sm" onclick="addTaskPrompt()">+ Add Task</button>
+    </div>
+    ${months.length > 1 ? `<div class="month-tabs">${monthTabs}</div>` : ''}
+    <div>${currentTasks.map(t => renderTaskItem(t)).join('') || '<div class="empty"><div class="empty-s">No tasks for Month ' + hubActiveMonth + '</div></div>'}</div>
+  `;
+}
+
+function renderTaskItem(t){
+  const isDone = t.status === 'Done';
+  const now = new Date();
+  const due = t.due_date ? new Date(t.due_date) : null;
+  const isOverdue = !isDone && due && due < now;
+  const daysUntil = due ? Math.ceil((due - now) / 86400000) : null;
+  const isSoon = !isDone && daysUntil !== null && daysUntil >= 0 && daysUntil <= 3;
+
+  let dueLabel = '—';
+  let dueClass = '';
+  if(due){
+    dueLabel = due.toLocaleDateString('en-ZA', {day:'numeric',month:'short'});
+    if(isDone){ dueClass = 'done'; dueLabel = `Done ${t.completed_at ? new Date(t.completed_at).toLocaleDateString('en-ZA',{day:'numeric',month:'short'}) : ''}`; }
+    else if(isOverdue){ dueClass = 'overdue'; dueLabel = `Overdue · ${dueLabel}`; }
+    else if(isSoon){ dueClass = 'soon'; dueLabel = daysUntil === 0 ? 'Today' : daysUntil === 1 ? 'Tomorrow' : `in ${daysUntil}d`; }
+  }
+
+  const cleanDesc = (t.description||'').replace(/\[auto\].*$/, '').trim();
+
+  return `<div class="task-item ${isDone?'done':''} ${isOverdue?'overdue':''}">
+    <div class="task-check" onclick="toggleTask('${t.id}')">${isDone?'✓':''}</div>
+    <div class="task-body">
+      <div class="task-title-line">
+        <div class="task-title">${esc(t.title)}</div>
+        <div class="task-actions">
+          <button class="task-icon-btn" onclick="editTask('${t.id}')" title="Edit">✏️</button>
+          <button class="task-icon-btn del" onclick="delTask('${t.id}')" title="Delete">🗑</button>
+        </div>
+      </div>
+      ${cleanDesc ? `<div class="task-desc">${esc(cleanDesc)}</div>` : ''}
+      <div class="task-meta">
+        ${t.category ? `<span class="task-cat">${esc(t.category)}</span>` : ''}
+        <span class="task-prio task-prio-${t.priority||'Medium'}">${t.priority||'Medium'}</span>
+        <span class="task-due ${dueClass}">📅 ${dueLabel}</span>
+        ${t.recurring && t.recurring !== 'none' ? `<span style="color:var(--text-3)">🔁 ${t.recurring}</span>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPackagePane(lead, currentTier, meta){
+  if(!packages){
+    return '<div class="loading"><span class="spin"></span>Loading packages…</div>';
+  }
+  const pkgNames = ['Essential','Professional','Authority'];
+  const today = new Date().toISOString().substring(0,10);
+
+  return `
+    <div style="margin-bottom:16px">
+      <div style="font-family:'Plus Jakarta Sans';font-size:14px;font-weight:700;margin-bottom:6px">📦 Select Package</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">
+        Current: <strong>${currentTier === 'TBD' ? 'Not selected' : currentTier}</strong>
+        ${currentTier !== 'TBD' && meta.package_applied ? ` · Applied ${meta.onboarded_date || '—'}` : ''}
+      </div>
+      <div class="pkg-grid">
+        ${pkgNames.map(name => {
+          const p = packages[name];
+          const isCurrent = currentTier === name;
+          return `<div class="pkg-card ${selectedPkg===name?'selected':''} ${isCurrent && !selectedPkg?'selected':''}" onclick="selectPkg('${name}')">
+            <div class="pkg-name">${name}</div>
+            <div class="pkg-fee">R${p.fee.toLocaleString()}<span style="font-size:10px;color:var(--text-3);font-weight:500">/mo</span></div>
+            <div class="pkg-desc">${esc(p.description)}</div>
+            <div class="pkg-tasks">📋 ${p.task_count} monthly tasks · ${p.categories.length} categories</div>
+            ${isCurrent ? '<div style="margin-top:8px;font-size:10px;color:var(--green);font-weight:700">✓ CURRENTLY APPLIED</div>' : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="fg fg2 mb14" style="background:var(--surface-2);padding:14px;border-radius:8px;border:1px solid var(--border)">
+      <div class="fgrp">
+        <label>Contract start date</label>
+        <input type="date" id="pkg-start" value="${meta.contract_start || today}">
+      </div>
+      <div class="fgrp">
+        <label>Contract length (months)</label>
+        <select id="pkg-months">
+          <option value="3" ${meta.contract_months===3?'selected':''}>3 months</option>
+          <option value="6" ${(meta.contract_months||6)===6?'selected':''}>6 months</option>
+          <option value="12" ${meta.contract_months===12?'selected':''}>12 months</option>
+        </select>
+      </div>
+    </div>
+    <div style="background:var(--yellow-soft);border:1px solid #fde68a;border-radius:7px;padding:11px 13px;margin-bottom:14px;font-size:12px;color:#92400e">
+      ⚠️ Applying a package will <strong>generate all monthly tasks</strong> for the selected contract length, anchored to the start date.
+      Any custom tasks you've added manually will be preserved. Previously auto-generated tasks will be replaced.
+    </div>
+    <button class="btn btn-red" onclick="applyPackage()" ${!selectedPkg && currentTier === 'TBD' ? 'disabled' : ''}>
+      ${selectedPkg ? `📦 Apply ${selectedPkg} Package` : '📦 Select a package above'}
+    </button>
+  `;
+}
+
+function renderActivityPane(activities, lead){
+  if(activities.length === 0){
+    return `<div class="empty"><div class="empty-s">No activity logged yet</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:10px" onclick="openAct('${lead.id}')">+ Log Activity</button></div>`;
+  }
+  return `
+    <div class="chub-section-head">
+      <div class="chub-section-title">⚡ Recent Activity (${activities.length})</div>
+      <button class="btn btn-red btn-sm" onclick="openAct('${lead.id}')">+ Log Activity</button>
+    </div>
+    <div class="afeed">${activities.map(a => aHTML(a, false)).join('')}</div>
+  `;
+}
+
+function renderDetailsPane(lead){
+  return `
+    <div class="igrid">
+      <div class="ibox"><div class="ibox-l">Stage</div><span class="badge ${stC(lead.outreach_stage)}">${lead.outreach_stage}</span></div>
+      <div class="ibox"><div class="ibox-l">Audit</div><span class="badge ${auC(lead.audit_status)}">${lead.audit_status||'Pending'}</span></div>
+      <div class="ibox"><div class="ibox-l">Tier</div><span class="badge ${tiC(lead.tier_pitched)}">${lead.tier_pitched||'TBD'}</span></div>
+      <div class="ibox"><div class="ibox-l">Priority</div>${stars(lead.priority_score||0)}</div>
+    </div>
+    ${lead.notes ? `<div style="background:var(--yellow-soft);border:1px solid #fde68a;border-radius:7px;padding:11px 13px;margin-bottom:14px;font-size:12.5px;color:#92400e"><strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">📌 Notes</strong>${esc(lead.notes)}</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-outline" onclick="cm('mo-chub');openEdit('${lead.id}')">✏ Edit Lead Details</button>
+      ${lead.email ? `<button class="btn btn-outline" onclick="sendEmail('${lead.id}')">✉ Draft Email</button>` : ''}
+    </div>
+  `;
+}
+
+// Tab switcher within client hub
+function hubTab(tab){
+  hubActiveTab = tab;
+  document.querySelectorAll('.hub-tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.hub-tab-pane').forEach(p=>p.classList.remove('on'));
+  const btns = document.querySelectorAll('.hub-tab');
+  btns.forEach(b => { if(b.textContent.toLowerCase().includes(tab)) b.classList.add('on'); });
+  document.getElementById('hub-pane-'+tab).classList.add('on');
+}
+
+function setHubMonth(m){
+  hubActiveMonth = m;
+  // Re-render tasks pane only
+  refreshHub();
+}
+
+function selectPkg(name){
+  selectedPkg = name;
+  refreshHub();
+}
+
+async function applyPackage(){
+  const tier = selectedPkg;
+  if(!tier){
+    toast('Select a package first','err');
+    return;
+  }
+  const startInp = document.getElementById('pkg-start');
+  const monthsInp = document.getElementById('pkg-months');
+  const start = startInp ? startInp.value : new Date().toISOString().substring(0,10);
+  const months = monthsInp ? parseInt(monthsInp.value) : 6;
+
+  const lead = leads.find(l => l.id === hubLeadId);
+  const currentTasks = (await api(`/api/tasks?lead_id=${hubLeadId}`)).filter(t => (t.description||'').includes('[auto]'));
+  const confirmMsg = currentTasks.length > 0
+    ? `Replace ${currentTasks.length} existing auto-generated tasks with ${tier} package for ${months} months? Custom tasks are preserved.`
+    : `Apply ${tier} package (${months} months) to ${lead.name}?`;
+  if(!confirm(confirmMsg)) return;
+
+  try{
+    const r = await api(`/api/apply-package/${hubLeadId}`, {
+      method: 'POST',
+      body: JSON.stringify({tier, start_date: start, months})
+    });
+    selectedPkg = null;
+    // Update the lead object locally so UI reflects immediately
+    lead.tier_pitched = tier;
+    // Refresh global tasks cache and hub
+    allTasks = await api('/api/tasks');
+    toast(`${tier} package applied · ${r.tasks_created} tasks created ✓`, 'ok');
+    hubActiveTab = 'tasks';
+    hubActiveMonth = 1;
+    await openClientHub(hubLeadId);
+  }catch(e){
+    toast('Package application failed: '+e.message, 'err');
+  }
+}
+
+async function toggleTask(taskId){
+  try{
+    await api(`/api/tasks/${taskId}/toggle`, {method:'POST'});
+    allTasks = await api('/api/tasks');
+    refreshHub();
+  }catch(e){
+    toast('Task toggle failed','err');
+  }
+}
+
+async function delTask(taskId){
+  if(!confirm('Delete this task? Cannot be undone.')) return;
+  try{
+    await api(`/api/tasks/${taskId}`, {method:'DELETE'});
+    allTasks = await api('/api/tasks');
+    refreshHub();
+    toast('Task deleted ✓','ok');
+  }catch(e){
+    toast('Delete failed','err');
+  }
+}
+
+// Task edit / add modal — reuses a small inline modal
+function addTaskPrompt(){
+  openTaskEditor(null);
+}
+
+function editTask(taskId){
+  const task = allTasks.find(t => t.id === taskId);
+  if(!task) return;
+  openTaskEditor(task);
+}
+
+function openTaskEditor(task){
+  let mo = document.getElementById('mo-task');
+  if(!mo){
+    mo = document.createElement('div');
+    mo.className = 'overlay';
+    mo.id = 'mo-task';
+    mo.innerHTML = `<div class="modal" style="max-width:520px"></div>`;
+    document.body.appendChild(mo);
+    mo.addEventListener('click', e => { if(e.target===mo) mo.classList.remove('open'); });
+  }
+  const isEdit = !!task;
+  const t = task || {
+    title:'', description:'', category:'Custom', status:'Not Started',
+    priority:'Medium', due_date:'', month_num:hubActiveMonth, recurring:'none'
+  };
+  const defaultDue = new Date(); defaultDue.setDate(defaultDue.getDate() + 7);
+  const dueDateVal = t.due_date ? t.due_date.substring(0,10) : defaultDue.toISOString().substring(0,10);
+
+  mo.querySelector('.modal').innerHTML = `
+    <div class="mh">
+      <div class="mt">${isEdit ? '✏ Edit Task' : '+ Add Task'}</div>
+      <button class="mx" onclick="cm('mo-task')">✕</button>
+    </div>
+    <div class="mb">
+      <div class="fg mb14">
+        <div class="fgrp"><label>Title *</label><input id="tsk-title" value="${esc(t.title)}" placeholder="What needs to be done?"></div>
+        <div class="fgrp"><label>Description</label><textarea id="tsk-desc" rows="3" placeholder="Details, links, context…">${esc(t.description||'')}</textarea></div>
+        <div class="fg fg2">
+          <div class="fgrp"><label>Category</label>
+            <input id="tsk-cat" value="${esc(t.category||'Custom')}" list="cat-list" placeholder="e.g. Content, GBP, Social">
+            <datalist id="cat-list">
+              <option value="GBP"><option value="Content"><option value="Social"><option value="Local SEO">
+              <option value="Reputation"><option value="Analytics"><option value="Website"><option value="Video">
+              <option value="Paid Ads"><option value="Client Success"><option value="Referral"><option value="Custom">
+            </datalist>
+          </div>
+          <div class="fgrp"><label>Priority</label>
+            <select id="tsk-prio">
+              <option value="High" ${t.priority==='High'?'selected':''}>🔴 High</option>
+              <option value="Medium" ${(t.priority||'Medium')==='Medium'?'selected':''}>🟡 Medium</option>
+              <option value="Low" ${t.priority==='Low'?'selected':''}>⚪ Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg fg3">
+          <div class="fgrp"><label>Due date</label><input type="date" id="tsk-due" value="${dueDateVal}"></div>
+          <div class="fgrp"><label>Contract month</label>
+            <select id="tsk-month">
+              ${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<option value="${m}" ${(t.month_num||1)===m?'selected':''}>Month ${m}</option>`).join('')}
+            </select>
+          </div>
+          <div class="fgrp"><label>Status</label>
+            <select id="tsk-status">
+              <option value="Not Started" ${t.status==='Not Started'?'selected':''}>Not Started</option>
+              <option value="In Progress" ${t.status==='In Progress'?'selected':''}>In Progress</option>
+              <option value="Done" ${t.status==='Done'?'selected':''}>Done</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn btn-outline" onclick="cm('mo-task')">Cancel</button>
+      <button class="btn btn-red" onclick="saveTask(${isEdit?`'${t.id}'`:'null'})">💾 ${isEdit?'Save':'Create'} Task</button>
+    </div>`;
+  mo.classList.add('open');
+}
+
+async function saveTask(taskId){
+  const title = document.getElementById('tsk-title').value.trim();
+  if(!title){ toast('Title is required','err'); return; }
+  const data = {
+    lead_id: hubLeadId,
+    title,
+    description: document.getElementById('tsk-desc').value.trim(),
+    category: document.getElementById('tsk-cat').value.trim() || 'Custom',
+    priority: document.getElementById('tsk-prio').value,
+    due_date: document.getElementById('tsk-due').value || null,
+    month_num: parseInt(document.getElementById('tsk-month').value) || 1,
+    status: document.getElementById('tsk-status').value,
+  };
+  try{
+    if(taskId){
+      await api(`/api/tasks/${taskId}`, {method:'PUT', body: JSON.stringify(data)});
+    } else {
+      await api('/api/tasks', {method:'POST', body: JSON.stringify(data)});
+    }
+    allTasks = await api('/api/tasks');
+    cm('mo-task');
+    refreshHub();
+    toast(taskId ? 'Task updated ✓' : 'Task created ✓', 'ok');
+  }catch(e){
+    toast('Save failed: '+e.message, 'err');
+  }
+}
+
+async function refreshHub(){
+  if(!hubLeadId) return;
+  const lead = leads.find(l => l.id === hubLeadId);
+  if(!lead) return;
+  const [tasks, meta, activities] = await Promise.all([
+    api(`/api/tasks?lead_id=${hubLeadId}`),
+    api(`/api/client-meta/${hubLeadId}`),
+    api(`/api/activities?lead_id=${hubLeadId}`)
+  ]);
+  renderClientHub(lead, tasks, meta, activities);
+}
+
+
+const KDEFS=[{k:'leads',l:'Leads Scraped',t:300,u:'',auto:'total'},{k:'audits',l:'Audits Produced',t:300,u:'',auto:'audits'},{k:'emails',l:'Emails Sent',t:600,u:'',auto:'emails'},{k:'meetings',l:'Meetings Booked',t:45,u:'',auto:'meetings'},{k:'closed',l:'Clients Signed',t:30,u:'',auto:'closed'},{k:'close_rate',l:'Close Rate',t:60,u:'%',auto:'close_rate'},{k:'opens',l:'Open Rate (manual)',t:35,u:'%',manual:'ki-o'},{k:'replies',l:'Reply Rate (manual)',t:6,u:'%',manual:'ki-r'}];
+async function lKPIs(){
+  kpis=await api('/api/kpis');
+  document.getElementById('ki-o').value=kpis.opens||'';
+  document.getElementById('ki-r').value=kpis.replies||'';
+  rKPIs();
+}
+async function rKPIs(){
+  const st=await api('/api/stats');
+  document.getElementById('kpi-tgts').innerHTML=KDEFS.map(d=>{
+    let v;
+    if(d.auto)v=st[d.auto]||0;
+    else v=parseFloat(kpis[d.k]||0);
+    const pct=Math.min(Math.round(v/d.t*100),100);
+    const cls=pct>=80?'kpct-pill good':pct>=40?'kpct-pill warn':'kpct-pill bad';
+    const bg=pct>=80?'var(--green-soft)':pct>=40?'var(--yellow-soft)':'var(--grey-soft)';
+    const col=pct>=80?'var(--green)':pct>=40?'var(--yellow)':'var(--text-3)';
+    return `<div class="krow"><div class="krow-l">${d.l}${d.auto?' <span style="font-size:9px;background:var(--red-soft);color:var(--red);padding:1px 5px;border-radius:3px;font-weight:700;letter-spacing:.04em">AUTO</span>':''}</div>
+      <div class="krow-r"><div><div class="krow-v">${v}${d.u}</div><div class="krow-g">Goal: ${d.t}${d.u}</div>
+      <div class="prog" style="width:96px;margin-top:4px"><div class="pbar" style="width:${pct}%;background:${col}"></div></div></div>
+      <div class="${cls}" style="background:${bg};color:${col}">${pct}%</div></div></div>`;
+  }).join('');
+}
+async function sKPI(){
+  kpis.opens=parseFloat(document.getElementById('ki-o').value)||0;
+  kpis.replies=parseFloat(document.getElementById('ki-r').value)||0;
+  await api('/api/kpis',{method:'POST',body:JSON.stringify(kpis)});
+  rKPIs();
+}
+
+// ═══ PLAYBOOK ═══
+const PB=[
+  {w:1,days:[{d:'Mon',f:'Brand assets lockdown',t:'Finalise letterhead, proposal template, email signatures. Set up Brand Kit folder. Install Apollo.io, Gmail, Sheets tracker.'},{d:'Tue',f:'Hospital mapping',t:'List every target hospital in Gauteng (Lenmed, Netcare, Life, Mediclinic, Clinix). Build Target Hospitals tab.'},{d:'Wed',f:'Mass scrape Day 1',t:'Target: 100 leads from GBP + Snymed + Medpages. End-of-day dedupe.'},{d:'Thu',f:'Mass scrape Day 2',t:'100 leads. Focus: dermatologists, plastic surgeons, orthopaedic surgeons, dentists, orthodontists.'},{d:'Fri',f:'Mass scrape Day 3 + enrich',t:'Final 100 leads. Enrich ALL 300 with website, GBP score, Instagram, problem snapshot.'},{d:'Sat',f:'Build audit machine',t:'Test AI audit pipeline using Dr Kakudji as QA benchmark. Produce first 5 real audits.'},{d:'Sun',f:'Light batch + rest',t:'Produce 10 more audits. Catch up on sleep. Calm before Week 2.'}]},
+  {w:2,days:[{d:'Mon',f:'Audit sprint — 25 audits',t:'2hrs morning: 12. 2hrs afternoon: 13. Each = AI pipeline run + 10-min polish.'},{d:'Tue',f:'Audit sprint — 25 audits',t:'Same rhythm. EOD: 60 total audits ready.'},{d:'Wed',f:'First 30 emails + 30 audits',t:'Send first 30 emails (Sequence A). Best leads first. Produce 30 new audits.'},{d:'Thu',f:'30 more emails + 30 audits',t:'60 emails out, 120 audits ready.'},{d:'Fri',f:'30 more emails + 25 audits',t:'90 emails out. Flag every reply as HOT.'},{d:'Sat',f:'WhatsApp + final audits',t:'Send WhatsApp to all with numbers. Finish to 150 audits.'},{d:'Sun',f:'Reply processing + meeting prep',t:'Respond personally to every reply. Book meetings for Week 3.'}]},
+  {w:3,days:[{d:'Mon',f:'Follow-up wave 1 + 150 emails',t:'Sequence B to non-responders. Blast final 150 cold emails.'},{d:'Tue',f:'Cold call day — 30 calls',t:'10am–12pm and 2pm–4pm. Target: 5 meetings booked.'},{d:'Wed',f:'Discovery meetings (block 4)',t:'4 consultations. 25 min max. Send proposal within 2 hours.'},{d:'Thu',f:'Follow-up wave 2 + 30 calls',t:'Sequence C (break-up email). 30 more dials on different specialty.'},{d:'Fri',f:'Discovery meetings (block 4)',t:'4 more consultations. Close hot ones — ask for commitment.'},{d:'Sat',f:'Morning meetings + proposal polish',t:'3 weekend discovery calls. Polish outstanding proposals.'},{d:'Sun',f:'Rest + weekly review',t:'Pipeline review: who signs next week. Plan Week 4.'}]},
+  {w:4,days:[{d:'Mon',f:'Close week begins',t:'Call every prospect with open proposal. Decision Assumption Close. Target: 8 signed.'},{d:'Tue',f:'Onboarding blitz — batch 1',t:'Onboard first 10 signed clients. 4 more closes.'},{d:'Wed',f:'Closes + onboard batch 2',t:'Hit 20 total signed. Onboard next 8. Setup Claude agents.'},{d:'Thu',f:'Edge-case closes + final push',t:'Call fence-sitters. Sweeten — only with contract signed THIS week. Target 26+.'},{d:'Fri',f:'Final closes + Month 2 planning',t:'Push to 30. Run delivery week 1 for early clients.'},{d:'Sat',f:'Catch-up & buffer',t:'Outstanding onboarding, asset collection, first content batch.'},{d:'Sun',f:'Victory review + Month 2 roadmap',t:'Review numbers. Celebrate. Plan Month 2.'}]}
+];
+async function lPlaybook(){
+  checklist=await api('/api/checklist');
+  PB.forEach(w=>{
+    const el=document.getElementById(`tab-pw${w.w}`);if(!el)return;
+    el.innerHTML=w.days.map((d,i)=>{const key=`w${w.w}_d${i}`,done=checklist[key];
+      return `<div class="clitem${done?' done':''}" id="cl-${key}"><input type="checkbox" ${done?'checked':''} onchange="toggleCL('${key}',this)">
+        <div><div class="clf">${d.d} — ${d.f}</div><div class="cld">${d.t}</div></div></div>`;}).join('');
+  });
+}
+async function toggleCL(key,el){
+  document.getElementById('cl-'+key).classList.toggle('done',el.checked);
+  checklist[key]=el.checked;
+  await api(`/api/checklist/${key}`,{method:'POST',body:JSON.stringify({done:el.checked})});
+}
+
+// ═══ CALENDAR ═══
+let calStartDate = null;  // Date object, or null if not set
+
+async function lCalendar(){
+  const settings = await api('/api/settings');
+  checklist = await api('/api/checklist');
+
+  const startStr = settings.start_date || '';
+  if(startStr){
+    calStartDate = new Date(startStr + 'T00:00:00');
+  } else {
+    calStartDate = null;
+  }
+
+  const startInp = document.getElementById('cal-start');
+  if(startInp) startInp.value = startStr || '';
+
+  // Populate the subscribe URL
+  const urlInp = document.getElementById('cal-url');
+  if(urlInp){
+    const base = window.location.origin;
+    urlInp.value = `${base}/api/calendar.ics`;
+  }
+
+  rCalendar();
+}
+
+function rCalendar(){
+  const todayEl = document.getElementById('cal-today');
+  const weekEl = document.getElementById('cal-week');
+  const gridEl = document.getElementById('cal-grid');
+  const todayDate = document.getElementById('cal-today-date');
+
+  if(!calStartDate){
+    todayEl.innerHTML = `<div class="empty"><div class="empty-i">📅</div><div class="empty-t">Set your Day-1 start date above</div><div class="empty-s">Pick the date you begin Week 1 of the playbook, and today's tasks appear here.</div></div>`;
+    weekEl.innerHTML = `<div class="empty"><div class="empty-s">—</div></div>`;
+    gridEl.innerHTML = '';
+    todayDate.textContent = '—';
+    return;
+  }
+
+  // Flat list of 28 days from PB
+  const flat = [];
+  PB.forEach(w => w.days.forEach((d,i) => flat.push({week:w.w, dayIdx:i, ...d, key:`w${w.w}_d${i}`})));
+
+  // Compute today offset
+  const now = new Date(); now.setHours(0,0,0,0);
+  const start = new Date(calStartDate); start.setHours(0,0,0,0);
+  const dayDiff = Math.floor((now - start) / 86400000);
+
+  todayDate.textContent = now.toLocaleDateString('en-ZA', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+  // ── Today's card ──
+  if(dayDiff < 0){
+    const daysTil = Math.abs(dayDiff);
+    todayEl.innerHTML = `<div style="text-align:center;padding:14px 0">
+      <div style="font-size:36px;margin-bottom:8px">⏳</div>
+      <div style="font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;margin-bottom:4px">Day 1 starts in ${daysTil} day${daysTil!==1?'s':''}</div>
+      <div style="font-size:12px;color:var(--text-3)">Start: ${calStartDate.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'})}</div>
+    </div>`;
+  } else if(dayDiff >= 28){
+    const daysAgo = dayDiff - 27;
+    todayEl.innerHTML = `<div style="text-align:center;padding:14px 0">
+      <div style="font-size:36px;margin-bottom:8px">🎉</div>
+      <div style="font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;margin-bottom:4px">Playbook complete!</div>
+      <div style="font-size:12px;color:var(--text-3)">Day 28 finished ${daysAgo} day${daysAgo!==1?'s':''} ago — on to Month 2 planning.</div>
+    </div>`;
+  } else {
+    const t = flat[dayDiff];
+    const done = checklist[t.key];
+    todayEl.innerHTML = `
+      <div style="margin-bottom:10px">
+        <span class="badge s-cold" style="background:var(--red-soft);color:var(--red)">Day ${dayDiff+1} of 28 · Week ${t.week}</span>
+      </div>
+      <div class="cal-today-big">${esc(t.f)}</div>
+      <div class="cal-today-detail" style="margin-bottom:12px">${esc(t.t)}</div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px;background:${done?'var(--green-soft)':'var(--surface-2)'};border-radius:7px;border:1px solid ${done?'#bbf7d0':'var(--border)'}">
+        <input type="checkbox" ${done?'checked':''} onchange="toggleCalDay('${t.key}', this.checked)" style="width:auto;accent-color:var(--red);cursor:pointer">
+        <span style="font-size:12.5px;font-weight:600;color:${done?'var(--green)':'var(--text)'}">${done?'✓ Completed':'Mark today as done'}</span>
+      </label>`;
+  }
+
+  // ── This Week card ──
+  let weekStart = dayDiff < 0 ? 0 : Math.min(Math.floor(dayDiff/7)*7, 21);
+  const weekDays = flat.slice(weekStart, weekStart+7);
+  weekEl.innerHTML = `<div style="margin-bottom:8px;font-size:11px;color:var(--text-3);font-weight:600">Week ${weekDays[0].week} · Day ${weekStart+1} – ${weekStart+7}</div>` + weekDays.map((t,i) => {
+    const dayNum = weekStart + i;
+    const dayDate = new Date(start); dayDate.setDate(start.getDate() + dayNum);
+    const isToday = dayNum === dayDiff;
+    const done = checklist[t.key];
+    return `<div class="cal-week-item ${isToday?'is-today':''}">
+      <span class="cal-week-day">${t.d} ${dayDate.getDate()}/${dayDate.getMonth()+1}</span>
+      <span class="cal-week-focus" style="${done?'text-decoration:line-through;color:var(--text-3)':''}">${esc(t.f)}</span>
+      <span style="font-size:14px">${done?'✅':isToday?'⚡':'⚪'}</span>
+    </div>`;
+  }).join('');
+
+  // ── Full 28-day grid, grouped by week ──
+  let gridHTML = '';
+  for(let wk = 1; wk <= 4; wk++){
+    const wkLabel = {1:'Foundation',2:'Audit & Outreach',3:'Calls & Close',4:'Sign & Onboard'}[wk];
+    gridHTML += `<div class="cal-week-title cal-week-${wk}"><span class="cal-week-dot"></span>Week ${wk} · ${wkLabel}</div><div class="cal-row cal-week-${wk}">`;
+    for(let di = 0; di < 7; di++){
+      const idx = (wk-1)*7 + di;
+      const t = flat[idx];
+      const dayDate = new Date(start); dayDate.setDate(start.getDate() + idx);
+      const isToday = idx === dayDiff;
+      const isPast = idx < dayDiff;
+      const done = checklist[t.key];
+      const classes = ['cal-day'];
+      if(isToday) classes.push('today');
+      else if(isPast) classes.push('past');
+      if(done) classes.push('done');
+      gridHTML += `<div class="${classes.join(' ')}" onclick="showCalDay(${idx})">
+        <div class="cal-day-head">
+          <span class="cal-day-dow">${t.d}</span>
+          <span class="cal-day-num">${idx+1}</span>
+        </div>
+        <div class="cal-day-date">${dayDate.getDate()} ${dayDate.toLocaleDateString('en',{month:'short'})}</div>
+        <div class="cal-day-focus">${esc(t.f)}</div>
+        ${done?'<div class="cal-day-check">✓</div>':''}
+      </div>`;
+    }
+    gridHTML += `</div>`;
+  }
+  gridEl.innerHTML = gridHTML;
+}
+
+async function saveStart(){
+  const v = document.getElementById('cal-start').value;
+  if(!v) return;
+  await api('/api/settings', {method:'POST', body: JSON.stringify({start_date: v})});
+  calStartDate = new Date(v + 'T00:00:00');
+  toast('Start date saved ✓','ok');
+  rCalendar();
+}
+
+async function toggleCalDay(key, done){
+  checklist[key] = done;
+  await api(`/api/checklist/${key}`, {method:'POST', body: JSON.stringify({done})});
+  rCalendar();
+  toast(done?'Day marked complete ✓':'Day unmarked','ok');
+}
+
+function showCalDay(idx){
+  const flat = [];
+  PB.forEach(w => w.days.forEach((d,i) => flat.push({week:w.w, dayIdx:i, ...d, key:`w${w.w}_d${i}`})));
+  const t = flat[idx];
+  const done = checklist[t.key];
+  const start = calStartDate ? new Date(calStartDate) : new Date();
+  start.setHours(0,0,0,0);
+  const dayDate = new Date(start); dayDate.setDate(start.getDate() + idx);
+  // Simple alert-style dialog reusing toast infrastructure is ugly; build a small modal inline
+  const html = `
+    <div class="mh"><div class="mt">Day ${idx+1} · ${t.d}</div><button class="mx" onclick="cm('mo-cal-day')">✕</button></div>
+    <div class="mb">
+      <div style="margin-bottom:14px"><span class="badge s-cold" style="background:var(--red-soft);color:var(--red)">Week ${t.week}</span>
+        <span style="font-size:12px;color:var(--text-3);margin-left:8px">${dayDate.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div>
+      <div style="font-family:'Plus Jakarta Sans';font-size:18px;font-weight:800;margin-bottom:10px">${esc(t.f)}</div>
+      <div style="font-size:13px;color:var(--text-2);line-height:1.65;margin-bottom:16px">${esc(t.t)}</div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px;background:${done?'var(--green-soft)':'var(--surface-2)'};border-radius:7px;border:1px solid ${done?'#bbf7d0':'var(--border)'}">
+        <input type="checkbox" ${done?'checked':''} onchange="toggleCalDay('${t.key}', this.checked); cm('mo-cal-day');" style="width:auto;accent-color:var(--red);cursor:pointer">
+        <span style="font-size:12.5px;font-weight:600;color:${done?'var(--green)':'var(--text)'}">${done?'✓ Completed — uncheck to reopen':'Mark as complete'}</span>
+      </label>
+    </div>
+    <div class="mf"><button class="btn btn-outline" onclick="cm('mo-cal-day')">Close</button></div>`;
+  // Create modal dynamically if it doesn't exist
+  let mo = document.getElementById('mo-cal-day');
+  if(!mo){
+    mo = document.createElement('div');
+    mo.className = 'overlay';
+    mo.id = 'mo-cal-day';
+    mo.innerHTML = `<div class="modal" style="max-width:540px"></div>`;
+    document.body.appendChild(mo);
+    mo.addEventListener('click', e => { if(e.target===mo) mo.classList.remove('open'); });
+  }
+  mo.querySelector('.modal').innerHTML = html;
+  mo.classList.add('open');
+}
+
+function copyCalURL(){
+  const inp = document.getElementById('cal-url');
+  inp.select();
+  navigator.clipboard.writeText(inp.value).then(()=>toast('URL copied ✓','ok'));
+}
+
+function downloadICS(){
+  if(!calStartDate){
+    toast('Set your Day-1 start date first','err');
+    return;
+  }
+  window.location.href = '/api/calendar.ics';
+  setTimeout(()=>toast('Opening .ics file — import this into Google Calendar','info'), 200);
+}
+
+function addToGCal(){
+  if(!calStartDate){
+    toast('Set your Day-1 start date first','err');
+    return;
+  }
+  // Open Google Calendar import page in a new tab
+  window.open('https://calendar.google.com/calendar/u/0/r/settings/export', '_blank');
+  toast('Download the .ics file, then import it on this page','info');
+}
+
+function showGCalInstructions(){
+  const el = document.getElementById('gcal-instructions');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ═══ EMAIL TEMPLATES by stage ═══
+function draftEmail(lead){
+  const first = (lead.name||'').replace(/^Dr\.?\s*/i,'').split(' ').slice(-1)[0] || 'Doctor';
+  const practice = lead.hospital || 'your practice';
+  const suburb = lead.suburb || 'your area';
+  const specialty = lead.specialty || 'specialist';
+  const stage = lead.outreach_stage || 'Cold';
+
+  const templates = {
+    'Cold': {
+      subject: `Dr ${first}, your name came up in an audit we ran`,
+      body: `Dr ${first}\n\nShort note. I run Fourzero Digital — we work with specialists across Gauteng (most recently Dr Kakudji at Lenmed Randfontein and Dr Ghodhbani in Parktown).\n\nWhile mapping the ${specialty.toLowerCase()} space around ${practice}/${suburb} this week, your practice came up. I ran our 8-dimension digital audit on your practice — attached as a 3-page PDF.\n\nHeadline finding: [ADD ONE SPECIFIC FINDING FROM AUDIT].\n\nThree things inside:\n  • Your standing vs your top 3 local competitors\n  • The 4 highest-leverage fixes (with evidence)\n  • Monthly patient enquiries estimate going to competing practices\n\nNo follow-up sales sequence. If it's useful, keep it.\nhttps://calendly.com/fourzerodigital\n\nMfundo | Fourzero Digital | 065 120 9129`
+    },
+    'Emailed': {
+      subject: `Re: Dr ${first}, your name came up in an audit we ran`,
+      body: `Dr ${first}\n\nFollowing up on the audit I sent through last week.\n\nOne thing I didn't flag that's been on my mind: [ADD ONE ADDITIONAL SPECIFIC FINDING].\n\nCan walk you through what we'd do — 25 minutes, you leave with the plan either way.\n\nhttps://calendly.com/fourzerodigital\n\nOr reply with two days/times and I'll send an invite.\n\nMfundo`
+    },
+    'FU1': {
+      subject: `Re: Dr ${first}, your name came up in an audit we ran`,
+      body: `Dr ${first}\n\nI don't want to clutter your inbox — so this is the last one.\n\nI'll take your silence as "not the right time" — completely fair. The audit is still yours.\n\nIf I've misread the situation, reply with one word: "chat" — I'll take care of everything else.\n\nMfundo | Fourzero Digital`
+    },
+    'FU2': {
+      subject: `${practice} — one more thought`,
+      body: `Dr ${first}\n\nOne last thought before I leave this alone.\n\nThe biggest thing I noticed about ${practice}: [SPECIFIC FINDING]. Doesn't matter if we never work together — fixing just that one thing would move the needle for you.\n\nHappy to be a resource. If ever useful:\n065 120 9129 · mfundo@fourzerodigital.co.za\n\nMfundo`
+    },
+    'Break-up': {
+      subject: `${practice} — closing the file`,
+      body: `Dr ${first}\n\nClosing the loop — I'll stop reaching out after this.\n\nThe audit and all notes I made on ${practice} are yours to keep. If anything changes in 3 / 6 / 12 months, you know where to find me.\n\nGood luck with the practice.\n\nMfundo | Fourzero Digital`
+    },
+    'Responded': {
+      subject: `Re: ${practice} audit — booking a call`,
+      body: `Dr ${first}\n\nThanks for coming back to me — really appreciate it.\n\nEasiest path: 25 minutes on a call so I can walk you through the audit live, answer questions, and sketch what working together could look like. You leave with a plan either way.\n\nHere's my calendar: https://calendly.com/fourzerodigital\n\nOr reply with two time slots that suit you (mornings and afternoons both work) and I'll send an invite.\n\nMfundo | 065 120 9129`
+    },
+    'Meeting Booked': {
+      subject: `Confirming our call — ${practice}`,
+      body: `Dr ${first}\n\nLooking forward to our call on [DAY/TIME].\n\nHere's how I'll structure the 25 minutes:\n  • 5 min: questions about ${practice} — what's working, what's not\n  • 10 min: walk through the audit live, highlight the biggest opportunities\n  • 10 min: sketch what working together would look like + your questions\n\nIf anything changes, no stress — reply here or message 065 120 9129.\n\nMfundo | Fourzero Digital\nhttps://calendly.com/fourzerodigital`
+    },
+    'Proposal Sent': {
+      subject: `${practice} — proposal & next steps`,
+      body: `Dr ${first}\n\nThanks again for the call — genuinely enjoyed the conversation.\n\nAttached: the proposal for ${practice}. Three things to flag:\n  1. Recommended tier: [Essential / Professional / Authority]\n  2. Scope, deliverables and timeline — Page 2\n  3. Month 1 onboarding plan — Page 3\n\nHappy to jump on a quick 10-min call if anything's unclear. Otherwise, simple reply with "yes" or "let's adjust X" and we move.\n\nMfundo | 065 120 9129`
+    },
+    'Closed-Won': {
+      subject: `Welcome to Fourzero — ${practice} onboarding`,
+      body: `Dr ${first}\n\nDelighted to have ${practice} on board.\n\nWhat happens next:\n  1. Today/tomorrow: I'll send the engagement letter and first invoice\n  2. Within 48hrs: onboarding call (~30 min) to collect brand assets, access, and scope the first month\n  3. Day 7: you'll have the Month 1 content calendar + GBP optimisation plan in your inbox\n  4. Day 30: first performance report + strategy call\n\nMy WhatsApp for anything urgent: 073 620 5280\n\nExcited to get going.\n\nMfundo | Fourzero Digital`
+    },
+    'Closed-Lost': {
+      subject: `${practice} — leaving the door open`,
+      body: `Dr ${first}\n\nNo hard feelings — appreciate you taking the time.\n\nIf anything changes (timing, budget, priorities), you have my details. The audit is yours to keep either way.\n\nWishing ${practice} all the best.\n\nMfundo | Fourzero Digital | 065 120 9129`
+    },
+  };
+  return templates[stage] || templates['Cold'];
+}
+
+// ═══ AUDIT WIZARD ═══
+let auditWizardLead = null;
+let auditWizardStep = 1;
+let auditWizardPrompt = '';
+let auditWizardJSON = null;
+
+async function openAuditWizard(leadId){
+  auditWizardLead = leads.find(l => l.id === leadId);
+  if(!auditWizardLead){ toast('Lead not found','err'); return; }
+  auditWizardStep = 1;
+  auditWizardJSON = null;
+
+  // Fetch prompt
+  try{
+    const r = await api(`/api/audit/prompt/${leadId}`);
+    auditWizardPrompt = r.prompt;
+  }catch(e){
+    toast('Failed to build prompt: '+e.message,'err');
+    return;
+  }
+
+  let mo = document.getElementById('mo-audit');
+  if(!mo){
+    mo = document.createElement('div');
+    mo.className = 'overlay';
+    mo.id = 'mo-audit';
+    mo.innerHTML = `<div class="modal" style="max-width:760px"></div>`;
+    document.body.appendChild(mo);
+    mo.addEventListener('click', e => { if(e.target===mo) mo.classList.remove('open'); });
+  }
+  renderAuditWizard();
+  mo.classList.add('open');
+}
+
+function renderAuditWizard(){
+  const mo = document.getElementById('mo-audit');
+  const l = auditWizardLead;
+  const stepper = `
+    <div class="aw-steps">
+      <div class="aw-step ${auditWizardStep===1?'active':auditWizardStep>1?'done':''}">
+        <div class="aw-step-num">${auditWizardStep>1?'✓':'1'}</div>
+        <div class="aw-step-lbl">Copy prompt →<br>paste in Claude.ai</div>
+      </div>
+      <div class="aw-arrow">→</div>
+      <div class="aw-step ${auditWizardStep===2?'active':auditWizardStep>2?'done':''}">
+        <div class="aw-step-num">${auditWizardStep>2?'✓':'2'}</div>
+        <div class="aw-step-lbl">Paste Claude's<br>JSON response</div>
+      </div>
+      <div class="aw-arrow">→</div>
+      <div class="aw-step ${auditWizardStep===3?'active':''}">
+        <div class="aw-step-num">3</div>
+        <div class="aw-step-lbl">Download<br>Word doc</div>
+      </div>
+    </div>`;
+
+  let body = '';
+  if(auditWizardStep === 1){
+    body = `
+      <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:14px">
+        Below is a research prompt with <strong>${esc(l.name)}</strong>'s details pre-filled. Copy it, paste into a new <strong>claude.ai</strong> conversation, and wait for Claude to research and return JSON. Then come back here for Step 2.
+      </div>
+      <div class="aw-prompt-box" id="aw-prompt">${esc(auditWizardPrompt)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <button class="btn btn-purple" onclick="awCopyPrompt()">📋 Copy Prompt</button>
+        <a href="https://claude.ai/new" target="_blank" class="btn btn-outline">🚀 Open claude.ai</a>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:10px;padding:8px 10px;background:var(--blue-soft);border-radius:6px">
+        💡 <strong>Tip:</strong> The prompt asks Claude to research this specific practice's website, GBP, Instagram, and competitors. Claude will return a JSON object — just paste it into Step 2.
+      </div>
+    `;
+  }
+  else if(auditWizardStep === 2){
+    body = `
+      <div style="font-size:13px;color:var(--text-2);line-height:1.6;margin-bottom:12px">
+        Paste the <strong>JSON output</strong> that Claude generated. If Claude wrapped it in code fences (\`\`\`json ... \`\`\`), you can paste the whole thing — we'll extract the JSON.
+      </div>
+      <textarea id="aw-json" class="aw-json-input" placeholder='{\n  "practice_name": "${esc(l.name)}",\n  "overall_score": 4,\n  "overall_verdict": "...",\n  ...\n}' oninput="awValidateJSON()"></textarea>
+      <div class="aw-json-error" id="aw-err"></div>
+      <div class="aw-json-ok" id="aw-ok"></div>
+      <div id="aw-preview-wrap"></div>
+    `;
+  }
+  else if(auditWizardStep === 3){
+    const a = auditWizardJSON;
+    body = `
+      <div style="background:var(--green-soft);border:1px solid #bbf7d0;border-radius:7px;padding:14px;margin-bottom:14px">
+        <div style="font-family:'Plus Jakarta Sans';font-size:14px;font-weight:700;color:var(--green);margin-bottom:6px">✓ Audit data validated</div>
+        <div style="font-size:12px;color:var(--text-2)">Ready to generate a <strong>7-page proposal-grade Word document</strong> for <strong>${esc(l.name)}</strong>.</div>
+      </div>
+      <div class="aw-preview">
+        <div class="aw-preview-row"><strong>Practice</strong><span>${esc(a.practice_name || l.name)}</span></div>
+        <div class="aw-preview-row"><strong>Overall Score</strong><span>${a.overall_score}/10</span></div>
+        <div class="aw-preview-row"><strong>Dimensions scored</strong><span>${(a.dimensions || []).length}</span></div>
+        <div class="aw-preview-row"><strong>Competitors benchmarked</strong><span>${(a.competitors || []).length}</span></div>
+        <div class="aw-preview-row"><strong>Recommended package</strong><span>${esc(a.recommended_package || 'Professional')}</span></div>
+        <div class="aw-preview-row"><strong>Opportunity</strong><span>${esc(a.total_estimated_opportunity || '—')}</span></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-3);margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:6px;line-height:1.6">
+        Click below to download. The Word doc opens in <strong>Microsoft Word</strong>, <strong>Google Docs</strong> (upload to Drive), or <strong>Pages</strong> (Mac). Edit freely before sending.
+      </div>
+    `;
+  }
+
+  const footerBtns = auditWizardStep === 1 ? `
+      <button class="btn btn-outline" onclick="cm('mo-audit')">Cancel</button>
+      <button class="btn btn-purple" onclick="awNextStep()">I've got Claude's response → Next</button>`
+    : auditWizardStep === 2 ? `
+      <button class="btn btn-outline" onclick="awPrevStep()">← Back</button>
+      <button class="btn btn-outline" onclick="cm('mo-audit')">Cancel</button>
+      <button class="btn btn-purple" id="aw-next-2" onclick="awNextStep()" disabled>Next →</button>`
+    : `
+      <button class="btn btn-outline" onclick="awPrevStep()">← Back</button>
+      <button class="btn btn-outline" onclick="cm('mo-audit')">Close</button>
+      <button class="btn btn-purple" onclick="awDownload()">⬇ Download Word Doc</button>`;
+
+  mo.querySelector('.modal').innerHTML = `
+    <div class="mh">
+      <div class="mt">🔬 Audit Generator — ${esc(l.name)}</div>
+      <button class="mx" onclick="cm('mo-audit')">✕</button>
+    </div>
+    <div class="mb">
+      ${stepper}
+      ${body}
+    </div>
+    <div class="mf">${footerBtns}</div>`;
+}
+
+function awCopyPrompt(){
+  navigator.clipboard.writeText(auditWizardPrompt).then(() => {
+    toast('Prompt copied ✓ — paste it in claude.ai','ok');
+  });
+}
+
+function awNextStep(){
+  if(auditWizardStep === 1){
+    auditWizardStep = 2;
+    renderAuditWizard();
+  }
+  else if(auditWizardStep === 2){
+    if(!auditWizardJSON){ toast('Paste valid JSON first','err'); return; }
+    auditWizardStep = 3;
+    renderAuditWizard();
+  }
+}
+
+function awPrevStep(){
+  if(auditWizardStep > 1){
+    auditWizardStep--;
+    renderAuditWizard();
+  }
+}
+
+function awValidateJSON(){
+  const txt = document.getElementById('aw-json').value.trim();
+  const err = document.getElementById('aw-err');
+  const ok = document.getElementById('aw-ok');
+  const btn = document.getElementById('aw-next-2');
+  const preview = document.getElementById('aw-preview-wrap');
+  err.style.display = 'none';
+  ok.style.display = 'none';
+  preview.innerHTML = '';
+  auditWizardJSON = null;
+  if(btn) btn.disabled = true;
+  if(!txt) return;
+
+  // Try to extract JSON from code-fenced blocks (```json ... ```)
+  let candidate = txt;
+  const fenceMatch = txt.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if(fenceMatch) candidate = fenceMatch[1].trim();
+
+  // Also strip common leading/trailing prose
+  const firstBrace = candidate.indexOf('{');
+  const lastBrace = candidate.lastIndexOf('}');
+  if(firstBrace >= 0 && lastBrace > firstBrace){
+    candidate = candidate.substring(firstBrace, lastBrace + 1);
+  }
+
+  try{
+    const parsed = JSON.parse(candidate);
+    // Validate new proposal-grade schema
+    const required = ['overall_score', 'dimensions', 'competitors', 'practice_metrics', 'working_points', 'missing_points'];
+    const missing = required.filter(k => !(k in parsed));
+    if(missing.length){
+      err.innerHTML = `JSON is valid but missing required keys: <strong>${missing.join(', ')}</strong>. <br>Make sure you used the updated prompt from Step 1 — the schema changed to support the proposal-grade output.`;
+      err.style.display = 'block';
+      return;
+    }
+    if(!Array.isArray(parsed.dimensions) || parsed.dimensions.length === 0){
+      err.textContent = `'dimensions' must be a non-empty array`;
+      err.style.display = 'block';
+      return;
+    }
+    if(!Array.isArray(parsed.competitors) || parsed.competitors.length < 2){
+      err.textContent = `'competitors' must contain at least 2 entries — the proposal needs competitive data.`;
+      err.style.display = 'block';
+      return;
+    }
+    auditWizardJSON = parsed;
+    ok.innerHTML = `✓ Valid — ${parsed.dimensions.length} dimensions, ${parsed.competitors.length} competitors benchmarked. Overall: <strong>${parsed.overall_score}/10</strong> · Recommending <strong>${parsed.recommended_package || 'Professional'}</strong>.`;
+    ok.style.display = 'block';
+    preview.innerHTML = `
+      <div class="aw-preview">
+        <div class="aw-preview-row"><strong>Snapshot</strong><span style="max-width:60%;text-align:right">${esc((parsed.audit_snapshot || parsed.overall_verdict || '').substring(0, 110))}${(parsed.audit_snapshot || '').length > 110 ? '…' : ''}</span></div>
+        <div class="aw-preview-row"><strong>Dimensions</strong><span>${parsed.dimensions.map(d => d.name).slice(0,3).join(', ')}…</span></div>
+        <div class="aw-preview-row"><strong>Competitors</strong><span>${parsed.competitors.map(c => c.name).slice(0,3).join(', ')}${parsed.competitors.length > 3 ? '…' : ''}</span></div>
+      </div>`;
+    if(btn) btn.disabled = false;
+  }catch(e){
+    err.textContent = `Not valid JSON: ${e.message}. Paste the full JSON object Claude returned (from { to }).`;
+    err.style.display = 'block';
+  }
+}
+
+async function awDownload(){
+  try{
+    const res = await fetch(`/api/audit/docx/${auditWizardLead.id}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({audit: auditWizardJSON})
+    });
+    if(!res.ok){
+      const err = await res.json();
+      toast('Generation failed: '+err.error, 'err');
+      return;
+    }
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    // Get filename from Content-Disposition if available
+    const disp = res.headers.get('Content-Disposition') || '';
+    const m = disp.match(/filename="?([^"]+)"?/);
+    a.download = m ? m[1] : `audit_${auditWizardLead.name.replace(/\s+/g,'_')}.docx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('Audit downloaded ✓ — open in Word to review','ok');
+
+    // Log activity
+    try{
+      await api('/api/activities', {method:'POST', body:JSON.stringify({
+        lead_id: auditWizardLead.id,
+        type: 'note',
+        notes: `Audit generated · overall score ${auditWizardJSON.overall_score}/10 · ${auditWizardJSON.total_estimated_opportunity || '—'}`
+      })});
+      // Update audit_status to 'Produced' if still 'Pending'
+      const lead = leads.find(x => x.id === auditWizardLead.id);
+      if(lead && lead.audit_status === 'Pending'){
+        await api(`/api/leads/${auditWizardLead.id}`, {method:'PUT', body:JSON.stringify({...lead, audit_status:'Produced'})});
+      }
+      await refreshAll();
+    }catch(e){ /* best-effort logging */ }
+    cm('mo-audit');
+  }catch(e){
+    toast('Download failed: '+e.message, 'err');
+  }
+}
+
+function sendEmail(leadId){
+  const lead = leads.find(l=>l.id===leadId);
+  if(!lead) return;
+  if(!lead.email){
+    toast('This lead has no email address','err');
+    return;
+  }
+  const draft = draftEmail(lead);
+  // Show preview modal so the user can review/edit before opening their email client
+  openEmailPreview(leadId, draft);
+}
+
+function openEmailPreview(leadId, draft){
+  const lead = leads.find(l=>l.id===leadId);
+  let mo = document.getElementById('mo-email');
+  if(!mo){
+    mo = document.createElement('div');
+    mo.className = 'overlay';
+    mo.id = 'mo-email';
+    mo.innerHTML = `<div class="modal" style="max-width:680px"></div>`;
+    document.body.appendChild(mo);
+    mo.addEventListener('click', e => { if(e.target===mo) mo.classList.remove('open'); });
+  }
+
+  // Build initial mailto URL
+  const initMailto = buildMailto(lead.email||'', draft.subject, draft.body);
+
+  mo.querySelector('.modal').innerHTML = `
+    <div class="mh">
+      <div class="mt">✉ Draft Email — ${esc(lead.name)}</div>
+      <button class="mx" onclick="cm('mo-email')">✕</button>
+    </div>
+    <div class="mb">
+      <div class="alert alert-i mb14">
+        📧 <div>Stage-based template for <strong>${lead.outreach_stage||'Cold'}</strong>. Edit if needed, then click <strong>Open in Email App</strong> — your default email client (Mail / Outlook / Thunderbird) will open with the draft.</div>
+      </div>
+      <div class="fg mb14">
+        <div class="fgrp">
+          <label>To</label>
+          <input id="em-to" value="${esc(lead.email)}" oninput="updateMailtoLink()">
+        </div>
+        <div class="fgrp">
+          <label>Subject</label>
+          <input id="em-subject" value="${esc(draft.subject)}" oninput="updateMailtoLink()">
+        </div>
+        <div class="fgrp">
+          <label>Body</label>
+          <textarea id="em-body" rows="14" style="font-family:'Inter',sans-serif;line-height:1.6" oninput="updateMailtoLink()">${esc(draft.body)}</textarea>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);background:var(--surface-2);padding:10px 12px;border-radius:6px;line-height:1.6">
+        💡 Pick your email tool:
+        <strong>Open in Gmail</strong> (Gmail web) · <strong>Open in Outlook</strong> (Outlook web or Outlook Mac app) · <strong>Open in Mail</strong> (macOS default). If none work, click <strong>📋 Copy</strong> and paste into your email program.
+      </div>
+    </div>
+    <div class="mf" style="gap:6px;flex-wrap:wrap">
+      <button class="btn btn-outline" onclick="cm('mo-email')">Cancel</button>
+      <button class="btn btn-outline" onclick="copyEmail()">📋 Copy</button>
+      <a id="em-gmail" href="#" target="_blank" class="btn btn-outline" onclick="return openGmailCompose(event, '${leadId}')">📧 Open in Gmail</a>
+      <a id="em-outlook" href="#" target="_blank" class="btn btn-outline" onclick="return openOutlookCompose(event, '${leadId}')">📨 Open in Outlook</a>
+      <a id="em-mailto" href="${initMailto}" class="btn btn-red" onclick="afterMailto('${leadId}')">✉ Open in Mail</a>
+    </div>`;
+  mo.classList.add('open');
+  // Set initial mailto
+  updateMailtoLink();
+}
+
+function buildMailto(to, subject, body){
+  // mailto: addresses go raw; subject and body MUST be encoded with %20 for spaces (not +)
+  // Some mail clients (macOS Mail, Outlook) reject very long URLs, so we cap the body at ~1900 chars
+  // (keeping total under 2000 which is the safe limit across clients)
+  const cleanTo = (to||'').trim();
+  const subjPart = subject ? `subject=${encodeURIComponent(subject)}` : '';
+  let bodyStr = body || '';
+  // If body is over 1800 chars, trim it with a marker
+  if(bodyStr.length > 1800){
+    bodyStr = bodyStr.substring(0, 1780) + '\n\n[...body truncated — paste the full text]';
+  }
+  const bodyPart = bodyStr ? `body=${encodeURIComponent(bodyStr)}` : '';
+  const query = [subjPart, bodyPart].filter(Boolean).join('&');
+  return `mailto:${cleanTo}${query ? '?' + query : ''}`;
+}
+
+function buildGmailComposeURL(to, subject, body){
+  // Gmail web compose URL
+  const params = new URLSearchParams();
+  params.set('view', 'cm');
+  params.set('fs', '1');
+  if(to) params.set('to', to.trim());
+  if(subject) params.set('su', subject);
+  if(body) params.set('body', body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+function buildOutlookComposeURL(to, subject, body){
+  // Outlook on the web compose URL — works for personal (live.com) AND Microsoft 365 accounts.
+  // outlook.office.com handles Microsoft 365 business accounts; outlook.live.com handles personal.
+  // Using the office.com path which redirects personal accounts to live.com automatically.
+  const params = new URLSearchParams();
+  params.set('path', '/mail/action/compose');
+  params.set('rru', 'compose');
+  if(to) params.set('to', to.trim());
+  if(subject) params.set('subject', subject);
+  if(body) params.set('body', body);
+  return `https://outlook.office.com/mail/deeplink/compose?${params.toString()}`;
+}
+
+function updateMailtoLink(){
+  const to = (document.getElementById('em-to')||{}).value || '';
+  const subj = (document.getElementById('em-subject')||{}).value || '';
+  const body = (document.getElementById('em-body')||{}).value || '';
+  const mailtoEl = document.getElementById('em-mailto');
+  const gmailEl = document.getElementById('em-gmail');
+  const outlookEl = document.getElementById('em-outlook');
+  if(mailtoEl) mailtoEl.href = buildMailto(to, subj, body);
+  if(gmailEl) gmailEl.href = buildGmailComposeURL(to, subj, body);
+  if(outlookEl) outlookEl.href = buildOutlookComposeURL(to, subj, body);
+}
+
+function copyEmail(){
+  const to = document.getElementById('em-to').value;
+  const subj = document.getElementById('em-subject').value;
+  const body = document.getElementById('em-body').value;
+  const full = `To: ${to}\nSubject: ${subj}\n\n${body}`;
+  navigator.clipboard.writeText(full).then(()=>toast('Full email copied to clipboard ✓','ok'));
+}
+
+function openGmailCompose(event, leadId){
+  // Link has target="_blank" and a real href, so it opens naturally
+  // We just close our modal and offer to log
+  setTimeout(()=>{
+    cm('mo-email');
+    setTimeout(()=>{
+      if(confirm(`Gmail compose opened in a new tab.\n\nLog this as an "Email Sent" activity and advance the stage?`)){
+        quickLogEmail(leadId);
+      }
+    }, 300);
+  }, 100);
+  return true;  // allow the default navigation
+}
+
+function openOutlookCompose(event, leadId){
+  setTimeout(()=>{
+    cm('mo-email');
+    setTimeout(()=>{
+      if(confirm(`Outlook compose opened in a new tab.\n\nLog this as an "Email Sent" activity and advance the stage?`)){
+        quickLogEmail(leadId);
+      }
+    }, 300);
+  }, 100);
+  return true;
+}
+
+function afterMailto(leadId){
+  // Native anchor click with mailto: href — browser handles opening the email app.
+  // We just schedule the "did you send it?" prompt.
+  setTimeout(()=>{
+    cm('mo-email');
+    setTimeout(()=>{
+      if(confirm(`Email app opened with the draft.\n\nLog this as an "Email Sent" activity and advance the stage?`)){
+        quickLogEmail(leadId);
+      }
+    }, 400);
+  }, 100);
+  return true;  // allow the default navigation
+}
+
+async function quickLogEmail(leadId){
+  const lead = leads.find(l=>l.id===leadId);
+  if(!lead) return;
+  // Auto-advance stage based on current stage
+  const advance = {'Cold':'Emailed','Emailed':'FU1','FU1':'FU2','FU2':'Break-up'};
+  const newStage = advance[lead.outreach_stage] || null;
+  await api('/api/activities', {method:'POST', body: JSON.stringify({
+    lead_id: leadId,
+    type: 'email',
+    notes: `Email sent (stage: ${lead.outreach_stage})`,
+    new_stage: newStage
+  })});
+  toast('Email logged ✓','ok');
+  await refreshAll();
+}
+async function openDet(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  const la=await api('/api/activities?lead_id='+id);
+  const contacts=[
+    l.phone?`<a href="tel:${l.phone}" class="dlink">📞 ${l.phone}</a>`:'',
+    l.email?`<a href="mailto:${l.email}" class="dlink">✉ ${l.email}</a>`:'',
+    l.phone?`<a href="https://wa.me/27${(l.phone||'').replace(/^0/,'').replace(/\D/g,'')}" target="_blank" class="dlink">💬 WhatsApp</a>`:'',
+    l.website?`<a href="${l.website.startsWith('http')?l.website:'https://'+l.website}" target="_blank" class="dlink">🌐 Website</a>`:'',
+    l.gbp_url?`<a href="${l.gbp_url}" target="_blank" class="dlink">📍 GBP</a>`:'',
+    l.instagram?`<a href="https://instagram.com/${(l.instagram||'').replace('@','')}" target="_blank" class="dlink">📸 ${l.instagram}</a>`:'',
+  ].filter(Boolean).join('');
+
+  // Quick action buttons based on stage
+  const quickActions = l.email
+    ? `<div class="quick-actions">
+         <button class="btn btn-red" onclick="sendEmail('${l.id}')">✉ Draft Email (${l.outreach_stage||'Cold'})</button>
+         <button class="btn btn-purple" onclick="openAuditWizard('${l.id}')">🔬 Generate Audit</button>
+         <button class="btn btn-outline" onclick="openAct('${l.id}')">⚡ Log Activity</button>
+         ${l.phone?`<a href="https://wa.me/27${(l.phone||'').replace(/^0/,'').replace(/\D/g,'')}?text=${encodeURIComponent('Hi Dr '+(l.name||'').replace(/^Dr\.?\s*/i,'').split(' ').slice(-1)[0]+' 👋')}" target="_blank" class="btn btn-outline">💬 WhatsApp</a>`:''}
+       </div>`
+    : `<div class="quick-actions">
+         <button class="btn btn-purple" onclick="openAuditWizard('${l.id}')">🔬 Generate Audit</button>
+         <button class="btn btn-outline" onclick="openAct('${l.id}')">⚡ Log Activity</button>
+       </div>`;
+
+  document.getElementById('mo-det-b').innerHTML=`
+    <div class="dh">
+      <div class="dname">${esc(l.name)}</div>
+      <div class="dmeta"><span class="sp ${spC(l.specialty)}">${l.specialty||'—'}</span>
+        <span>🏥 ${l.hospital||'—'}</span><span>📍 ${l.suburb||'—'}</span><span>⭐ ${l.review_count||0} reviews</span></div>
+      ${contacts?`<div class="dcontacts">${contacts}</div>`:''}
+    </div>
+    ${quickActions}
+    <div class="igrid">
+      <div class="ibox"><div class="ibox-l">Stage</div><span class="badge ${stC(l.outreach_stage)}">${l.outreach_stage}</span></div>
+      <div class="ibox"><div class="ibox-l">Audit</div><span class="badge ${auC(l.audit_status)}">${l.audit_status||'Pending'}</span></div>
+      <div class="ibox"><div class="ibox-l">Tier</div><span class="badge ${tiC(l.tier_pitched)}">${l.tier_pitched||'TBD'}</span></div>
+      <div class="ibox"><div class="ibox-l">Priority</div>${stars(l.priority_score||0)}</div>
+    </div>
+    ${l.notes?`<div style="background:var(--yellow-soft);border:1px solid #fde68a;border-radius:7px;padding:11px 13px;margin-bottom:14px;font-size:12.5px;color:#92400e"><strong style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">📌 Notes</strong>${esc(l.notes)}</div>`:''}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="font-family:'Plus Jakarta Sans';font-size:13.5px;font-weight:700">📋 Activity History</div>
+      <span style="font-size:11px;color:var(--text-3)">${la.length} record${la.length!==1?'s':''}</span></div>
+    <div class="afeed">${la.length===0?`<div class="empty"><div class="empty-s">No activity logged yet</div></div>`:la.map(a=>aHTML(a,false)).join('')}</div>`;
+  document.getElementById('det-edit').onclick=()=>{cm('mo-det');openEdit(l.id)};
+  om('mo-det');
+}
+
+// ═══ ADD / EDIT / DELETE ═══
+// ═══ Specialty autosuggest ═══
+// Combines a seed list with any specialties already used in leads (user-added ones persist).
+const SPECIALTY_SEEDS = [
+  'Gynaecologist','Dermatologist','Plastic Surgeon','Dentist','Orthodontist',
+  'Orthopaedic Surgeon','Physiotherapist','Fertility Specialist','Psychiatrist',
+  'Psychologist','ENT','Urologist','Cardiologist','Neurologist','Paediatrician',
+  'Radiologist','Oncologist','Ophthalmologist','General Practitioner'
+];
+function populateSpecialties(){
+  // Union of seeds + distinct values from leads, trimmed, sorted case-insensitively
+  const fromLeads = leads.map(l => (l.specialty||'').trim()).filter(Boolean);
+  const set = new Set([...SPECIALTY_SEEDS, ...fromLeads]);
+  const sorted = [...set].sort((a,b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  // Populate the datalist (form)
+  const dl = document.getElementById('spec-datalist');
+  if(dl) dl.innerHTML = sorted.map(s => `<option value="${esc(s)}">`).join('');
+  // Also update the filter dropdown on the Leads page (keep current selection if still valid)
+  const sel = document.getElementById('fspec');
+  if(sel){
+    const current = sel.value;
+    sel.innerHTML = '<option value="">All</option>' + sorted.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if(sorted.includes(current)) sel.value = current;
+  }
+}
+
+function openAdd(){editId=null;starV=3;clearForm();setStar(3);populateSpecialties();document.getElementById('mo-lead-t').textContent='➕ Add Lead';om('mo-lead')}
+function openEdit(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;editId=id;
+  document.getElementById('mo-lead-t').textContent='✏ Edit Lead';
+  populateSpecialties();
+  const v=(fid,val)=>{const el=document.getElementById(fid);if(el)el.value=val||''};
+  v('f-name',l.name);v('f-spec',l.specialty);v('f-hosp',l.hospital);v('f-sub',l.suburb);
+  v('f-ph',l.phone);v('f-em',l.email);v('f-web',l.website);v('f-gbp',l.gbp_url);
+  v('f-ig',l.instagram);v('f-rev',l.review_count);v('f-stg',l.outreach_stage);
+  v('f-aud',l.audit_status);v('f-tier',l.tier_pitched);v('f-notes',l.notes);
+  setStar(l.priority_score||3);om('mo-lead');
+}
+function clearForm(){['f-name','f-hosp','f-sub','f-ph','f-em','f-web','f-gbp','f-ig','f-rev','f-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});document.getElementById('f-spec').value='';document.getElementById('f-stg').value='Cold';document.getElementById('f-aud').value='Pending';document.getElementById('f-tier').value='TBD'}
+function setStar(n){starV=n;document.querySelectorAll('#f-stars .star').forEach((s,i)=>s.classList.toggle('on',i<n))}
+
+async function saveLead(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){toast('Doctor name is required','err');return}
+  const btn=document.getElementById('save-btn');btn.disabled=true;btn.textContent='Saving…';
+  const d={name,specialty:document.getElementById('f-spec').value.trim(),hospital:document.getElementById('f-hosp').value.trim(),suburb:document.getElementById('f-sub').value.trim(),phone:document.getElementById('f-ph').value.trim(),email:document.getElementById('f-em').value.trim(),website:document.getElementById('f-web').value.trim(),gbp_url:document.getElementById('f-gbp').value.trim(),instagram:document.getElementById('f-ig').value.trim(),review_count:parseInt(document.getElementById('f-rev').value)||0,outreach_stage:document.getElementById('f-stg').value,audit_status:document.getElementById('f-aud').value,tier_pitched:document.getElementById('f-tier').value,priority_score:starV,notes:document.getElementById('f-notes').value.trim()};
+  try{
+    if(editId)await api(`/api/leads/${editId}`,{method:'PUT',body:JSON.stringify(d)});
+    else await api('/api/leads',{method:'POST',body:JSON.stringify(d)});
+    cm('mo-lead');
+    await refreshAll();  // ← KEY: refresh EVERYTHING after any change
+    populateSpecialties();  // ← refresh dropdown so newly-added specialty shows in filter
+    toast(editId?'Lead updated ✓':'Lead added ✓','ok');
+  }catch(e){toast('Error: '+e.message,'err')}
+  finally{btn.disabled=false;btn.textContent='💾 Save Lead'}
+}
+
+async function delLead(id){
+  if(!confirm('Delete this lead? Cannot be undone.'))return;
+  await api(`/api/leads/${id}`,{method:'DELETE'});
+  await refreshAll();
+  toast('Lead deleted');
+}
+
+// ═══ LOG ACTIVITY ═══
+function openAct(lid){actId=lid;document.getElementById('at-type').value='email';document.getElementById('at-stg').value='';document.getElementById('at-aud').value='';document.getElementById('at-notes').value='';om('mo-act')}
+async function logAct(){
+  const btn=document.getElementById('act-btn');btn.disabled=true;btn.textContent='Logging…';
+  try{
+    const d={lead_id:actId,type:document.getElementById('at-type').value,notes:document.getElementById('at-notes').value.trim(),new_stage:document.getElementById('at-stg').value||null,new_audit:document.getElementById('at-aud').value||null};
+    await api('/api/activities',{method:'POST',body:JSON.stringify(d)});
+    cm('mo-act');
+    await refreshAll();  // ← KEY: refresh everything including stats
+    toast('Activity logged ✓','ok');
+  }catch(e){toast('Error: '+e.message,'err')}
+  finally{btn.disabled=false;btn.textContent='⚡ Log It'}
+}
+
+// ═══ IMPORT / EXPORT ═══
+async function doExport(){
+  const res=await fetch('/api/export');
+  const blob=await res.blob();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`fourzero_backup_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();toast('Backup downloaded ✓','ok');
+}
+function openImp(){document.getElementById('imp-status').style.display='none';om('mo-imp')}
+function dOver(e){e.preventDefault();document.getElementById('dropzone').classList.add('over')}
+function dLeave(){document.getElementById('dropzone').classList.remove('over')}
+function dDrop(e){e.preventDefault();document.getElementById('dropzone').classList.remove('over');const f=e.dataTransfer.files[0];if(f)processUpload(f)}
+function handleFile(e){const f=e.target.files[0];if(f)processUpload(f);e.target.value=''}
+
+async function processUpload(file){
+  const st=document.getElementById('imp-status');
+  st.style.display='flex';st.className='imp-status';
+  st.innerHTML=`<span class="spin"></span><div><strong>Reading ${esc(file.name)}…</strong><br>Parsing headers and rows…</div>`;
+  const fd=new FormData();fd.append('file',file);
+  try{
+    const res=await fetch('/api/upload',{method:'POST',body:fd});
+    const data=await res.json();
+    if(!res.ok||data.error){st.className='imp-status err';st.innerHTML=`❌ <div><strong>Import failed</strong><br>${esc(data.error||'Unknown error')}</div>`;return}
+    st.className='imp-status ok';
+    st.innerHTML=`✅ <div><strong>Imported ${data.inserted} leads</strong> from ${esc(file.name)}
+      ${data.preview&&data.preview.length?`<div style="margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:6px;font-weight:700">Preview (first 3)</div>${data.preview.slice(0,3).map(r=>`<div style="font-size:11.5px;padding:4px 0;border-bottom:1px solid var(--border);color:var(--text-2)"><strong>${esc(r.name||'')}</strong> ${r.specialty?'· '+esc(r.specialty):''} ${r.hospital?'· '+esc(r.hospital):''}</div>`).join('')}</div>`:''}</div>`;
+    await refreshAll();
+    toast(`Imported ${data.inserted} leads ✓`,'ok');
+  }catch(e){st.className='imp-status err';st.innerHTML=`❌ <div><strong>Upload failed</strong><br>${esc(e.message)}</div>`}
+}
+
+async function handleJSON(e){
+  const file=e.target.files[0];if(!file)return;
+  const text=await file.text();let data;
+  try{data=JSON.parse(text)}catch{toast('Invalid JSON','err');return}
+  if(!data.leads){toast('Invalid backup format','err');return}
+  if(!confirm(`Restore ${data.leads.length} leads from backup? This will merge with your existing data.`))return;
+  const res=await api('/api/import',{method:'POST',body:JSON.stringify(data)});
+  await refreshAll();
+  toast(`Restored ${res.leads} leads ✓`,'ok');
+  cm('mo-imp');e.target.value='';
+}
+
+// ═══ AGENTS ═══
+const AGENTS=[
+  {t:'Agent 1 — Lead Prospector',ico:'🔍',d:'Finds, enriches and qualifies leads. Run in Claude before mass scraping.',p:`You are a specialised lead research agent for Fourzero Digital, serving private medical specialists in Gauteng, SA.
+
+For each lead I provide, return a complete enrichment profile.
+Research: website, GBP URL, Instagram, 3 local competitors, digital maturity score (1-5), outreach hook.
+
+Output valid JSON only:
+{"lead_name":"...","specialty":"...","hospital_affiliation":"...","suburb":"...","website":"...","gbp_url":"...","instagram":"...","competitors":[{"name":"...","dominant_advantage":"..."}],"digital_maturity_score":1,"outreach_hook":"...","red_flags":"..."}`},
+  {t:'Agent 2 — Audit Engine',ico:'🔬',d:'8-dimension forensic audit. Produces JSON for Agent 3.',p:`You are an expert SA digital marketing strategist for medical specialists. Forensic audit for Fourzero Digital.
+
+Practice: [DR_NAME], [SPECIALTY], [SUBURB], [HOSPITAL]
+Website: [URL] | GBP: [URL] | Instagram: [HANDLE]
+Competitors: [COMP_1], [COMP_2], [COMP_3]
+
+Score 8 dimensions 1-10:
+1. Google Business Profile  2. Website SEO  3. Local SEO  4. Content Depth
+5. Social Media  6. Online Reputation  7. Conversion Infrastructure  8. Competitive Gap
+
+Output JSON: {"practice_name":"...","overall_score":0,"overall_verdict":"...","dimensions":[{"name":"...","score":0,"top_finding":"...","evidence":"...","competitor_comparison":"...","business_impact":"...","fix_priority":"high"}],"top_3_wins":[{"title":"...","estimated_uplift":"..."}],"total_estimated_opportunity":"..."}`},
+  {t:'Agent 3 — Narrative Writer',ico:'✍️',d:'Takes audit JSON → writes the 3-page report copy.',p:`Write the narrative for a 3-page digital audit report for [DR_NAME] by Fourzero Digital.
+
+Voice: Confident, direct, SA English, data over adjectives. Short sentences.
+Input: [PASTE AUDIT JSON FROM AGENT 2]
+
+SECTION 1 (Page 1): 2-sentence verdict · 3 Critical Findings (evidence-led bullets) · estimated monthly opportunity cost
+SECTION 2 (Page 2): 4 worst dimensions — heading + 60-80 words (problem + evidence + competitor + impact) + "What This Costs You"
+SECTION 3 (Page 3): 50-word intro · 90-Day Plan (3×30-day phases, 2 bullets each) · Why Fourzero (3 proof points) · CTA
+
+Rules: No "synergy/leverage/cutting-edge". No specific ranking guarantees. HPCSA-compliant.`},
+  {t:'Agent 4 — Outreach Composer',ico:'✉️',d:'Personalises email + WhatsApp at scale from lead & audit data.',p:`Cold outreach copywriter for Fourzero Digital.
+
+Lead Data: [PASTE LEAD JSON]  |  Audit Data: [PASTE AUDIT JSON]
+
+Personalisation layers:
+1. Correct title + surname  2. Specialty + hospital referenced  3. outreach_hook as specific finding
+4. One audit detail blended naturally  5. One SA cultural softener (ONE only)
+
+Rules: No demographic references. No invented data. Warm but professional.
+Output separated by ===EMAIL_A===  ===EMAIL_B===  ===EMAIL_C===  ===WHATSAPP===`},
+  {t:'Agent 5 — Content Producer',ico:'📝',d:'Monthly content calendar, blogs, social posts for signed clients.',p:`Medical content specialist for [CLIENT_NAME], [SPECIALTY], [SUBURB].
+Tier: [Essential/Professional/Authority]
+
+Tasks:
+1. 30-day content calendar (date, platform, type, topic, hook)
+2. [X] blog articles (700-1000 words, SA SEO-optimised)
+3. [Y] social captions + image brief
+4. [Z] story scripts (3-5 frames each)
+
+Rules: Hedge medical claims. No guarantees. HPCSA-compliant. SA English. CTA on every piece.`},
+  {t:'Agent 6 — GBP & Listings Manager',ico:'📍',d:'Monthly GBP optimisation, directories, review requests.',p:`GBP and local SEO specialist for [CLIENT_NAME].
+
+Monthly tasks:
+1. GBP audit (completeness, photos, Q&A, posts, services)
+2. 4 GBP posts: title + 150-word body + CTA + image brief each
+3. Directory check (Medpages, Snymed, hospital, HPCSA) — flag NAP issues
+4. 3 review-request templates (SMS, WhatsApp, printed card)
+5. 3 Q&A entries: common patient questions, pre-answered
+
+Input: [PASTE CURRENT GBP DATA, REVIEW COUNT, POST PERFORMANCE]`},
+  {t:'Agent 7 — Analytics Reporter',ico:'📊',d:'Monthly performance report from GA + GBP + social data.',p:`Monthly performance report for [CLIENT_NAME] ([TIER] tier).
+
+Data (paste below): GA sessions/sources/pages · GBP Insights · Social metrics · Client booking data
+
+PAGE 1: One-sentence verdict · Big 3 metrics · 3 wins
+PAGE 2: Channel performance table · Underperform context · Chart description
+PAGE 3: 3 next-month focus areas · Decisions needed · Review call schedule
+
+Tone: Clinical — calm, data-led, specific wins, honest about misses.`}
+];
+function rAgents(){document.getElementById('agents-list').innerHTML=AGENTS.map((a,i)=>`
+  <div class="pcard"><div class="pcard-lbl">${a.ico} Agent ${i+1}</div>
+    <div class="pcard-title">${a.t}</div><div class="pcard-desc">${a.d}</div>
+    <div class="pcard-pre">${esc(a.p)}</div>
+    <button class="btn btn-dark btn-sm" onclick="cpTxt(${i})">📋 Copy Prompt</button>
+  </div>`).join('')}
+function cpTxt(i){navigator.clipboard.writeText(AGENTS[i].p).then(()=>toast('Prompt copied ✓','ok'))}
+
+// ═══ SCRIPTS ═══
+const SCRIPTS={
+  e:[
+    {t:'Email A — First Contact (Day 0)',d:'Subject: Dr [Surname], your name came up in an audit we ran',b:`Dr [Surname]\n\nShort note. I run Fourzero Digital — we work with specialists across Gauteng (most recently Dr Kakudji at Lenmed Randfontein and Dr Ghodhbani in Parktown).\n\nWhile mapping the [specialty] space around [Hospital/Suburb] this week, your practice came up. I ran our 8-dimension digital audit on [Practice Name] — attached as a 3-page PDF.\n\nHeadline finding: [ONE SPECIFIC FINDING].\n\nThree things inside:\n  • Your standing vs your top 3 local competitors\n  • The 4 highest-leverage fixes (with evidence)\n  • Monthly patient enquiries estimate going to competing practices\n\nNo follow-up sales sequence. If it's useful, keep it.\nhttps://calendly.com/fourzerodigital\n\nMfundo | Fourzero Digital | 065 120 9129`},
+    {t:'Email B — Follow-Up 1 (Day 4)',d:'Subject: Re: [same thread]',b:`Dr [Surname]\n\nFollowing up on the audit I sent on [day].\n\nOne thing I didn't flag that's been on my mind: [ONE ADDITIONAL SPECIFIC FINDING].\n\nCan walk you through what we'd do — 25 minutes, you leave with the plan either way.\n\nhttps://calendly.com/fourzerodigital\n\nOr reply with two days/times and I'll send an invite.\n\nMfundo`},
+    {t:'Email C — The Break-Up (Day 11)',d:'8–15% of non-responders reply to this one alone.',b:`Dr [Surname]\n\nI don't want to clutter your inbox — so this is the last one.\n\nI'll take your silence as "not the right time" — completely fair. The audit is still yours.\n\nIf I've misread the situation, reply with one word: "chat"\nI'll take care of everything else.\n\nMfundo | Fourzero Digital`},
+  ],
+  w:[{t:'WhatsApp — 48hrs After Email',d:'95%+ open rate. Never message before 8am or after 7pm. Max 1 emoji.',b:`Hi Dr [Surname] 👋\n\nMfundo from Fourzero Digital — sent a short digital audit of [Practice Name] to your practice email on [day].\n\nBiggest finding: [ONE-LINER].\n\nHappy to chat here or share my calendar for a quick 25-min call.\n[Google Drive PDF link]`}],
+  c:[
+    {t:'Gatekeeper Opener',d:'Always call AFTER the audit has landed.',b:`YOU: Hi, Mfundo from Fourzero Digital. Not a patient — I sent a short report to Dr [Surname] last week and I'm following up. Good moment?\n\n"What's it regarding?"\nYOU: A digital audit I sent last week. Dr [Surname] will know what it is. 90 seconds if he/she is free.\n\n"Not available"\nYOU: When's the better time? I'll call back rather than leave a message.\n\n[VOICEMAIL]\nDr [Surname], Mfundo from Fourzero Digital. Sent a 3-page audit on your practice last week — checking it landed. Direct line: 065 120 9129.`},
+    {t:'Doctor Picks Up',d:'Keep to 60 seconds. Listen more than you talk.',b:`YOU: Dr [Surname]? Mfundo from Fourzero Digital. Good 60 seconds?\n\n[Wait for yes]\n\nBrilliant. I sent a 3-page digital audit on [Practice Name] last week. Subject: "your name came up in an audit we ran." Ring a bell?\n\n[YES] Good. The [SPECIFIC FINDING] piece is the biggest lever. What's your take?\n[Listen 30s]\nMakes sense. 25-min call, fixed version, plan, cost. Wednesday 10am or Thursday 2pm?\n\n[NO] Half get caught by email filters. WhatsApp it in 5 minutes — 3-minute read?\n[Get number, send, call back same afternoon]`},
+  ],
+  co:[
+    {t:'5-Phase Consultation Framework (25 min)',d:'Same structure every time. Doctors respect the format.',b:`PHASE 1 — SET FRAME (0–2 min)\n"Dr [Surname], 3 parts: first 5 mins I ask questions; middle 10 I walk through the audit live; last 10 I sketch what working together looks like. If it doesn't make sense, we shake hands and you keep the audit. Fair?"\n[Wait for yes — micro-commitment]\n\nPHASE 2 — DISCOVERY (2–8 min)\n1. "Walk me through the last new patient enquiry — how did they find you?"\n2. "What does a 'full book' look like for you?"\n3. "Who's handling your marketing currently?"\n4. "What's worked? What's burned you?"\n5. "One thing I could wave a wand and fix — what would it be?"\n6. "Who signs off on marketing — just you, or partner/practice manager?"\n\nPHASE 3 — LIVE AUDIT (8–15 min)\nShare screen. Open PDF. Narrate, don't read.\nKey phrase (3×): "The important thing isn't the problem — it's how fast it's fixable."\n\nPHASE 4 — PRESCRIBE (15–22 min)\nRecommend tier. 60-sec walkthrough. Investment + 6-month term.\n"Does that make sense, or do you want to push back on any piece?"\n\nPHASE 5 — CLOSE (22–25 min) — See A/B/C below`},
+    {t:'Close A — Decision Assumption (Warm)',d:'Use when engaged and asking practical questions.',b:`"Alright. I'll send engagement letter and invoice within the hour.\nOnboarding next week — [day] 9am or [day] 3pm?"\n\n[They pick. Done.]`},
+    {t:'Close B — Structured Next Step (Lukewarm)',d:'80% there but not committed.',b:`"Two options:\n1. Proposal in your inbox in an hour, 48hrs to review, 10-min call [day] — yes/no.\n2. Involve [partner/manager] — 15-min recap call together this week.\nWhich is more useful?"`},
+    {t:'Close C — Graceful Exit (Cold)',d:'Diagnoses the real objection.',b:`"I can tell this isn't quite right — I'd rather you said so. One honest question: is it the agency, the cost, the timing, or marketing in general?\n\nTiming → 90-day check-in\nCost → Essential at R4,950\nAgency → paid pilot month\nMarketing general → move on gracefully"`},
+  ],
+  o:[
+    {t:'"It\'s too expensive"',b:`"R7,950/month is a real commitment. But: average new patient enquiry in your specialty is worth R2,000–8,000 lifetime. Three extra enquiries a month and it pays for itself twice over. If budget needs to flex, Essential at R4,950 covers 70% of the work — want me to re-cost?"`},
+    {t:'"I already have someone doing this"',b:`"Good — principle isn't new to you. What are you getting, and what do you wish they did better? [Listen.] We differ: [specific differentiator]. Not every practice needs to switch — but a side-by-side comparison?"`},
+    {t:'"Marketing doesn\'t work for medicine"',b:`"Referral is strongest channel — always will be. Digital protects it. When a GP refers 'Dr X', patient Googles you before phoning. Thin online presence = 30–40% drop off before booking. Not replacing the pipeline — protecting it."`},
+    {t:'"I need to think about it"',b:`"What specifically — right investment, or right with us? [Listen.] Rather than open-ended, let's book 15 mins on [day] — yes, no, or three specific questions. Fair?"`},
+    {t:'"I\'ve been burned by agencies before"',b:`"Valid — lots of bad agencies in SA. What happened? [Listen.] We're different: [address specifically]. No lock-ins beyond month 6. 30 days' notice and we hand over everything built."`},
+    {t:'"Can you guarantee Page 1 of Google?"',b:`"Anyone who guarantees is lying or buying ads. What I guarantee: methodology consistently applied. Dr Kakudji went page 3 → page 1 for 'gynaecologist Randfontein' in [timeframe]. Same process, guaranteed."`},
+    {t:'"Give me your best price"',b:`"Straight up: I don't negotiate price. Everyone pays the same. What I'll flex is SCOPE. If R7,950 is above where you want to be, Essential at R4,950 covers a narrower high-impact set. Work?"`},
+  ]
+};
+function rScripts(){
+  const mk=arr=>arr.map(s=>`<div class="scard"><div class="scard-h"><div><div class="scard-t">${s.t}</div>${s.d?`<div class="scard-d">${s.d}</div>`:''}</div><button class="btn btn-outline btn-sm" onclick='cpRaw(${JSON.stringify(s.b)})'>📋 Copy</button></div><div><pre>${esc(s.b)}</pre></div></div>`).join('');
+  document.getElementById('tab-se').innerHTML=mk(SCRIPTS.e);
+  document.getElementById('tab-sw').innerHTML=mk(SCRIPTS.w);
+  document.getElementById('tab-sc').innerHTML=mk(SCRIPTS.c);
+  document.getElementById('tab-sco').innerHTML=mk(SCRIPTS.co);
+  document.getElementById('tab-so').innerHTML=mk(SCRIPTS.o);
+}
+function cpRaw(t){navigator.clipboard.writeText(t).then(()=>toast('Copied ✓','ok'))}
+
+// ═══ RISK ═══
+const RISKS=[
+  {r:'Cold email deliverability collapses',l:'High',lc:'s-lost',m:'Warm up domain 2 weeks early. Split across 2 inboxes. Conversational openers. Use Google Drive link instead of PDF attachment. If spam rate >5%, pause and fix.'},
+  {r:'Audit quality drops at volume',l:'Medium',lc:'s-fu1',m:'Keep first 5 audits as gold standard. Compare every 20. If quality slips, rework the prompt. Never send without 3-minute eyeball.'},
+  {r:'Can\'t close at 10% rate',l:'Medium',lc:'s-fu1',m:'Below 7%: audit or call script issue. 7–10%: closing technique. Weekly review diagnoses. Fallback: lead with Essential tier at R4,950.'},
+  {r:'Too many closes — can\'t fulfil all 30',l:'Medium',lc:'s-fu1',m:'Build onboarding queue. Stagger start dates across 4 weeks of Month 2. Hire SA-based VA (~R6K/mo) BEFORE overwhelmed.'},
+  {r:'Existing clients unhappy as proof points',l:'Low',lc:'s-won',m:'Ask Dr Kakudji and Dr Ghodhbani in Week 1 for explicit permission. Offer referral fee (1 month free or equivalent per intro).'},
+  {r:'HPCSA / POPIA compliance issue',l:'Low',lc:'s-won',m:'All content approved by specialist before publication. Practice data only — never patient data. Standard DPA in every contract.'},
+];
+function rRisk(){document.getElementById('rlist').innerHTML=RISKS.map((r,i)=>`<div class="rcard"><div class="rnum">0${i+1}</div><div style="flex:1"><div style="display:flex;align-items:center;gap:10px;margin-bottom:7px"><div class="rtitle">${r.r}</div><span class="badge ${r.lc}">${r.l}</span></div><div class="rmit">${r.m}</div></div></div>`).join('')}
+
+// ═══ TARGET HOSPITALS ═══
+let HOSPITALS = [];
+async function lHospitals(){
+  if(HOSPITALS.length === 0){
+    try{ HOSPITALS = await api('/api/hospitals'); }
+    catch(e){ HOSPITALS = []; }
+    // Populate group filter
+    const groups = [...new Set(HOSPITALS.map(h => h.group))].sort();
+    const sel = document.getElementById('hosp-group');
+    if(sel){
+      sel.innerHTML = '<option value="">All groups</option>' + groups.map(g =>
+        `<option value="${esc(g)}">${esc(g)} (${HOSPITALS.filter(h=>h.group===g).length})</option>`).join('');
+    }
+    // Populate the autosuggest datalist
+    const dl = document.getElementById('hospital-datalist');
+    if(dl){
+      dl.innerHTML = HOSPITALS.map(h => `<option value="${esc(h.name)}">${esc(h.area||'')}</option>`).join('');
+    }
+  }
+  rHospitals();
+}
+
+function rHospitals(){
+  const q = (document.getElementById('hosp-search')?.value || '').toLowerCase();
+  const gFilter = document.getElementById('hosp-group')?.value || '';
+  const filtered = HOSPITALS.filter(h => {
+    if(gFilter && h.group !== gFilter) return false;
+    if(q && !(h.name.toLowerCase().includes(q) || (h.area||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  // Stats pills
+  const groups = {};
+  HOSPITALS.forEach(h => { groups[h.group] = (groups[h.group]||0) + 1; });
+  const groupColors = {'Netcare':'var(--red)','Life':'var(--blue)','Mediclinic':'var(--purple)','Lenmed':'var(--green)','Clinix':'var(--orange)'};
+  const statsEl = document.getElementById('hosp-stats');
+  if(statsEl){
+    statsEl.innerHTML = [
+      `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;flex:1;min-width:120px">
+         <div style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:600">Total</div>
+         <div style="font-family:'Plus Jakarta Sans';font-size:22px;font-weight:800">${HOSPITALS.length}</div>
+         <div style="font-size:10.5px;color:var(--text-3)">hospitals</div>
+       </div>`,
+      ...Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([g,n]) =>
+        `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;flex:1;min-width:120px;border-left:3px solid ${groupColors[g]||'var(--text-3)'}">
+           <div style="font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:600">${esc(g)}</div>
+           <div style="font-family:'Plus Jakarta Sans';font-size:22px;font-weight:800">${n}</div>
+           <div style="font-size:10.5px;color:var(--text-3)">hospitals</div>
+         </div>`)
+    ].join('');
+  }
+
+  // Group results by chain
+  const byGroup = {};
+  filtered.forEach(h => { (byGroup[h.group] = byGroup[h.group] || []).push(h); });
+  const listEl = document.getElementById('hosp-list');
+  if(!filtered.length){
+    listEl.innerHTML = `<div class="empty"><div class="empty-i">🔍</div><div class="empty-s">No hospitals match those filters</div></div>`;
+    return;
+  }
+  listEl.innerHTML = Object.entries(byGroup).map(([group, items]) => `
+    <div class="card" style="margin-bottom:14px;overflow:hidden">
+      <div style="padding:12px 16px;background:linear-gradient(135deg,var(--surface-2) 0%,var(--surface) 100%);border-bottom:3px solid ${groupColors[group]||'var(--text-3)'};display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:'Plus Jakarta Sans';font-size:15px;font-weight:800">${esc(group)}</div>
+        <span style="font-size:11px;color:var(--text-3);font-weight:600">${items.length} hospital${items.length!==1?'s':''}</span>
+      </div>
+      <div style="padding:4px 0">
+        ${items.map(h => `
+          <div style="display:flex;align-items:center;padding:10px 16px;gap:10px;border-bottom:1px solid var(--border);transition:.13s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background=''">
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;margin-bottom:2px">${esc(h.name)}</div>
+              <div style="font-size:11px;color:var(--text-3)">📍 ${esc(h.area||'—')}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="copyToClipboard('${esc(h.name)}', 'Hospital name copied')" title="Copy hospital name">📋</button>
+            <a href="${esc(h.url)}" target="_blank" rel="noopener" class="btn btn-red btn-sm">Doctor Directory →</a>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function copyToClipboard(text, msg){
+  navigator.clipboard.writeText(text).then(() => toast((msg||'Copied')+' ✓','ok'));
+}
+
+// ═══ UTILS ═══
+function om(id){document.getElementById(id).classList.add('open')}
+function cm(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+function toast(msg,type=''){
+  const c=document.getElementById('toast');
+  const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=msg;c.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(14px)';el.style.transition='all .28s';setTimeout(()=>el.remove(),280)},2800);
+}
+function badges(){
+  document.getElementById('nb-l').textContent=leads.length;
+  document.getElementById('nb-c').textContent=leads.filter(l=>l.outreach_stage==='Closed-Won').length;
+}
+function dSince(iso){return Math.floor((Date.now()-new Date(iso).getTime())/864e5)}
+function fmtD(iso){if(!iso)return'—';return new Date(iso).toLocaleString('en-ZA',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+const SPM={'Dermatologist':'d','Plastic Surgeon':'d','Gynaecologist':'g','Orthopaedic Surgeon':'o','Physiotherapist':'ph','Dentist':'dn','Orthodontist':'dn','Fertility Specialist':'i','Psychiatrist':'ps','Psychologist':'ps'};
+function spC(s){return'sp-'+(SPM[s]||'x')}
+function stC(s){return({'Cold':'s-cold','Emailed':'s-emailed','FU1':'s-fu1','FU2':'s-fu2','Break-up':'s-break','Responded':'s-resp','Meeting Booked':'s-meet','Proposal Sent':'s-prop','Closed-Won':'s-won','Closed-Lost':'s-lost'})[s]||'s-cold'}
+function auC(s){return s==='Produced'?'au-pr':s==='Sent'?'au-s':'au-p'}
+function tiC(s){return s==='Essential'?'ti-e':s==='Professional'?'ti-p':s==='Authority'?'ti-a':'ti-t'}
+function stars(n){return`<div style="display:flex;gap:2px">${[1,2,3,4,5].map(i=>`<span style="color:${i<=n?'var(--red)':'var(--surface-3)'};font-size:13px">★</span>`).join('')}</div>`}
+
+// ═══ BOOT ═══
+(async()=>{
+  try{
+    await refreshAll();
+    rAgents();rScripts();rRisk();
+    populateSpecialties();  // seed the leads-page specialty filter
+    await lPlaybook();
+    lHospitals();  // preload for autosuggest
+    if(!leads.length)setTimeout(()=>toast('Welcome! Click "+ Add Lead" or use "Import" to upload your spreadsheet 📊','info'),400);
+  }catch(e){
+    console.error(e);
+    document.getElementById('pg-dashboard').innerHTML=`<div style="text-align:center;padding:60px;color:var(--text-3)">
+      <div style="font-size:48px;margin-bottom:16px">⚠️</div>
+      <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:10px">Cannot connect to server</div>
+      <div style="font-size:13px;line-height:1.8">Make sure the server is running: <code style="background:var(--surface-2);padding:4px 10px;border-radius:4px;font-size:13px">python server.py</code><br>Then refresh this page.</div>
+    </div>`;
+  }
+})();
+</script>
+</body>
+</html>
